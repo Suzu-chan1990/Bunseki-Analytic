@@ -208,18 +208,18 @@ class Bunseki_Helper {
      * @return string
      */
     public static function get_client_ip(): string {
-        $remote = (string) ( $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0' );
+        $remote = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0.0.0.0';
         $trusted = ( defined( 'BUNSEKI_TRUST_PROXY_HEADERS' ) && BUNSEKI_TRUST_PROXY_HEADERS )
             || ! filter_var( $remote, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
 
         if ( $trusted ) {
             foreach ( [ 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR' ] as $h ) {
                 if ( empty( $_SERVER[ $h ] ) ) continue;
-                $candidate = trim( explode( ',', (string) $_SERVER[ $h ] )[0] );
+                $candidate = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $h ] ) ) )[0] );
                 if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) return $candidate;
             }
         }
-        return $remote;
+        return filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : '0.0.0.0';
     }
 
     /**
@@ -243,10 +243,10 @@ class Bunseki_Helper {
         global $wpdb;
         $tbl   = $wpdb->prefix . 'bunseki_log';
         $start = self::local_day_start_utc( $local_date );
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $found = $wpdb->get_var( $wpdb->prepare(
-            "SELECT 1 FROM $tbl WHERE time >= %s AND time < DATE_ADD(%s, INTERVAL 1 DAY) AND width > 0 LIMIT 1",
-            $start, $start
+            'SELECT 1 FROM %i WHERE time >= %s AND time < DATE_ADD(%s, INTERVAL 1 DAY) AND width > 0 LIMIT 1',
+            $tbl, $start, $start
         ) );
         return $cache[ $local_date ] = ( $found !== null );
     }
@@ -271,20 +271,19 @@ function bunseki_insert_bot_hit( $bot_name, $url = null, $status = 403 ) {
     global $wpdb;
 
     if ( null === $url ) {
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-        $url = (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
+        $url = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
     }
     $url = Bunseki_Helper::normalize_path( (string) $url );
 
     $tbl = $wpdb->prefix . 'bunseki_bots';
     $now = gmdate( 'Y-m-d H:i:s' );
 
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $wpdb->query( $wpdb->prepare(
-        "INSERT INTO $tbl (date, bot_name, url, hits, status, last_seen)
+        'INSERT INTO %i (date, bot_name, url, hits, status, last_seen)
          VALUES (%s, %s, %s, 1, %d, %s)
-         ON DUPLICATE KEY UPDATE hits = hits + 1, last_seen = %s",
-        Bunseki_Helper::local_date(), substr( (string) $bot_name, 0, 50 ), $url, (int) $status, $now, $now
+         ON DUPLICATE KEY UPDATE hits = hits + 1, last_seen = %s',
+        $tbl, Bunseki_Helper::local_date(), substr( (string) $bot_name, 0, 50 ), $url, (int) $status, $now, $now
     ) );
 }
 
@@ -295,26 +294,76 @@ function bunseki_clear_dashboard_cache() {
     foreach ( [ '30', '60', '90', '120', 'all' ] as $r ) {
         delete_transient( 'bunseki_dashboard_stats_v7_' . $r );
         delete_transient( 'bunseki_dashboard_stats_v8_' . $r );
+        delete_transient( 'bunseki_dashboard_stats_v9_' . $r );
     }
     delete_transient( 'bunseki_health' );
+    delete_transient( 'bunseki_today' );
 }
 
 /**
- * Garbage collection: deletes logs older than 10 years.
- * Runs daily via WP-Cron (bunseki_daily_cleanup_event).
+ * Daily maintenance (WP-Cron bunseki_daily_cleanup_event):
+ * 1. builds missing daily summaries,
+ * 2. deletes raw rows older than the retention setting – but never rows of days
+ *    that have no summary yet. The summaries themselves are kept.
  */
 function bunseki_garbage_collection() {
     global $wpdb;
 
-    $days    = 3650;
-    $tbl_usr = $wpdb->prefix . 'bunseki_log';
-    $tbl_bot = $wpdb->prefix . 'bunseki_bots';
-    $tbl_evt = $wpdb->prefix . 'bunseki_events';
+    bunseki_rollup_run( 7 );
 
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( $wpdb->prepare( "DELETE FROM $tbl_usr WHERE time < DATE_SUB(UTC_TIMESTAMP(), INTERVAL %d DAY)", $days ) );
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( $wpdb->prepare( "DELETE FROM $tbl_evt WHERE time < DATE_SUB(UTC_TIMESTAMP(), INTERVAL %d DAY)", $days ) );
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( $wpdb->prepare( "DELETE FROM $tbl_bot WHERE date < DATE_SUB(CURDATE(), INTERVAL %d DAY)", $days ) );
+    $days = (int) get_option( 'bunseki_retention_days', 3650 );
+    if ( $days <= 0 ) return; // keep forever
+
+    $cutoff_day = Bunseki_Helper::local_date( time() - $days * DAY_IN_SECONDS );
+    $missing    = bunseki_missing_rollup_days();
+    if ( $missing && $missing[0] < $cutoff_day ) {
+        $cutoff_day = $missing[0];
+    }
+    $cutoff_utc = Bunseki_Helper::local_day_start_utc( $cutoff_day );
+
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE time < %s', $wpdb->prefix . 'bunseki_log', $cutoff_utc ) );
+    $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE time < %s', $wpdb->prefix . 'bunseki_events', $cutoff_utc ) );
+    $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE date < %s', $wpdb->prefix . 'bunseki_bots', $cutoff_day ) );
+    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 }
+
+/**
+ * Records an event from PHP (for other plugins), e.g. a shortlink redirect or a live search:
+ *
+ *     do_action( 'bunseki_track_event', 'Shortlink', '/go/abc' );
+ *     bunseki_track_event( 'Search', 'miku' );
+ *
+ * Skipped for logged-in users, Do Not Track, the opt-out cookie and known bots,
+ * exactly like the JavaScript tracker.
+ *
+ * @param string $name  Event name (max. 100 characters).
+ * @param string $value Event value (max. 255 characters).
+ * @return bool True if the event was stored.
+ */
+function bunseki_track_event( $name, $value = '' ): bool {
+    global $wpdb;
+
+    $name = substr( wp_strip_all_tags( (string) $name ), 0, 100 );
+    if ( $name === '' || is_user_logged_in() ) return false;
+
+    $dnt = isset( $_SERVER['HTTP_DNT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_DNT'] ) ) : '0';
+    if ( $dnt === '1' ) return false;
+    if ( isset( $_COOKIE['bunseki_dnt'] ) && sanitize_text_field( wp_unslash( $_COOKIE['bunseki_dnt'] ) ) === '1' ) return false;
+
+    $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+    if ( $ua === '' || Bunseki_Helper::detect_bot( $ua ) ) return false;
+
+    $url = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+    $val = substr( wp_strip_all_tags( (string) $value ), 0, 255 );
+
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+    return (bool) $wpdb->insert( $wpdb->prefix . 'bunseki_events', [
+        'time'       => gmdate( 'Y-m-d H:i:s' ),
+        'event_name' => $name,
+        'event_val'  => $val,
+        'url'        => Bunseki_Helper::normalize_path( $url ),
+        'hash'       => Bunseki_Helper::visitor_hash( Bunseki_Helper::get_client_ip(), $ua, Bunseki_Helper::local_date() ),
+    ] );
+}
+add_action( 'bunseki_track_event', 'bunseki_track_event', 10, 2 );

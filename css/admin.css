@@ -143,3 +143,35 @@
     .bun-wrap hr[style] { border-top-color: var(--b-border) !important; }
     .bun-live.active { background: rgba(16, 185, 129, .12); border-color: rgba(16, 185, 129, .4); color: #34d399; }
 }
+
+/* ------------------------------------------------------------------ */
+/* 1.4.0: trends, notes, Web Vitals, notice, goals                      */
+/* ------------------------------------------------------------------ */
+.bun-grid-kpi-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.bun-trend { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0; padding: 2px 6px; border-radius: 10px; vertical-align: middle; margin-left: 4px; }
+.kpi .val .bun-trend { font-size: 12px; }
+.bun-trend.good { background: #dcfce7; color: #15803d; }
+.bun-trend.bad { background: #fee2e2; color: #b91c1c; }
+.bun-pin { color: #f59e0b; }
+.bar-stack.has-note { position: relative; }
+.bar-stack.has-note::before { content: ""; position: absolute; top: -2px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, .25); }
+.bun-note-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bun-note-form .bun-input { flex: 1; min-width: 200px; margin-bottom: 0; }
+.bun-note-form input[type="date"] { min-height: 34px; border-radius: 6px; }
+.bun-notice { border-left: 4px solid #f59e0b; background: #fffbeb; color: #92400e; margin-bottom: 18px; font-size: 13px; }
+.bun-vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.bun-vital { border: 1px solid var(--b-border); border-left: 4px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
+.bun-vital .lbl { font-size: 11px; color: #64748b; font-weight: 700; }
+.bun-vital .val { font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.bun-vital .sub { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+.bun-vital.good { border-left-color: #10b981; } .bun-vital.good .val { color: #059669; }
+.bun-vital.mid { border-left-color: #f59e0b; } .bun-vital.mid .val { color: #d97706; }
+.bun-vital.bad { border-left-color: #ef4444; } .bun-vital.bad .val { color: #dc2626; }
+.bun-goals td { padding-right: 8px; }
+.bun-goals .bun-input, .bun-goals .bun-select { margin-bottom: 0; }
+textarea.bun-input { resize: vertical; }
+@media (prefers-color-scheme: dark) {
+    .bun-notice { background: #451a03; color: #fde68a; }
+    .bun-trend.good { background: #064e3b; color: #6ee7b7; }
+    .bun-trend.bad { background: #7f1d1d; color: #fecaca; }
+}

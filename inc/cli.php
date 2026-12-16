@@ -94,8 +94,10 @@ class Bunseki_CLI {
                 fclose( $handle );
             }
 
-            /* translators: 1: file path, 2: lines read, 3: lines parsed */
+            bunseki_rollup_dates( $parser->touched_dates() );
+
             $is_cli && WP_CLI::success( sprintf(
+                /* translators: 1: file path, 2: lines read, 3: lines parsed */
                 __( '  -> %1$s: %2$d read, %3$d imported.', 'bunseki-analytic' ),
                 $file, $lines, $parser->parsed
             ) );
@@ -119,17 +121,171 @@ class Bunseki_CLI {
         WP_CLI::confirm( __( 'Delete ALL Bunseki statistics?', 'bunseki-analytic' ), $assoc_args );
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}bunseki_log" );
+        $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $wpdb->prefix . 'bunseki_log' ) );
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}bunseki_events" );
+        $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $wpdb->prefix . 'bunseki_events' ) );
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $wpdb->query( "TRUNCATE TABLE {$wpdb->prefix}bunseki_bots" );
+        $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $wpdb->prefix . 'bunseki_bots' ) );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $wpdb->prefix . 'bunseki_daily' ) );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $wpdb->prefix . 'bunseki_post_daily' ) );
+        delete_option( 'bunseki_first_day' );
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'bunseki\\_log\\_offset\\_%'" );
 
         bunseki_clear_dashboard_cache();
 
         WP_CLI::success( __( '✅ Bunseki database & cache completely cleared! System ready for fresh import.', 'bunseki-analytic' ) );
+    }
+
+    /**
+     * Shows a traffic report in the terminal.
+     *
+     * ## OPTIONS
+     *
+     * [--days=<days>]
+     * : Number of days including today.
+     * ---
+     * default: 7
+     * ---
+     *
+     * [--format=<format>]
+     * : Output format of the lists.
+     * ---
+     * default: table
+     * options:
+     *   - table
+     *   - csv
+     *   - json
+     * ---
+     *
+     * ## EXAMPLES
+     *
+     *     wp bunseki report
+     *     wp bunseki report --days=30 --format=json
+     */
+    public function report( $args = [], $assoc_args = [] ) {
+        global $wpdb;
+
+        $days   = max( 1, min( 3650, (int) ( $assoc_args['days'] ?? 7 ) ) );
+        $format = (string) ( $assoc_args['format'] ?? 'table' );
+        if ( ! in_array( $format, [ 'table', 'csv', 'json' ], true ) ) $format = 'table';
+
+        $from      = Bunseki_Helper::local_date( time() - ( $days - 1 ) * DAY_IN_SECONDS );
+        $to        = Bunseki_Helper::local_date();
+        $prev_to   = Bunseki_Helper::local_date( time() - $days * DAY_IN_SECONDS );
+        $prev_from = Bunseki_Helper::local_date( time() - ( 2 * $days - 1 ) * DAY_IN_SECONDS );
+        $cur       = bunseki_period_totals( $from, $to );
+        $prev      = bunseki_period_totals( $prev_from, $prev_to );
+
+        $summary = [
+            [ 'metric' => 'Visitors',          'value' => $cur['visitors'],                  'change' => bunseki_format_change( $cur['visitors'], $prev['visitors'] ) ],
+            [ 'metric' => 'Views',             'value' => $cur['views'],                     'change' => bunseki_format_change( $cur['views'], $prev['views'] ) ],
+            [ 'metric' => 'Bot hits',          'value' => $cur['bots'],                      'change' => bunseki_format_change( $cur['bots'], $prev['bots'] ) ],
+            [ 'metric' => 'Avg. time on page', 'value' => round( $cur['avg_duration'] ) . ' s', 'change' => bunseki_format_change( $cur['avg_duration'], $prev['avg_duration'] ) ],
+        ];
+
+        $start = Bunseki_Helper::local_day_start_utc( $from );
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $pages = $wpdb->get_results( $wpdb->prepare(
+            'SELECT url, COUNT(*) AS views FROM %i WHERE time >= %s AND status = 200 GROUP BY url ORDER BY views DESC LIMIT 10',
+            $wpdb->prefix . 'bunseki_log', $start
+        ), ARRAY_A );
+        $refs = $wpdb->get_results( $wpdb->prepare(
+            "SELECT ref_domain AS source, COUNT(*) AS views FROM %i WHERE time >= %s AND ref_domain NOT IN ('Internal', '') GROUP BY ref_domain ORDER BY views DESC LIMIT 10",
+            $wpdb->prefix . 'bunseki_log', $start
+        ), ARRAY_A );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+        if ( 'json' === $format ) {
+            WP_CLI::line( (string) wp_json_encode( [ 'from' => $from, 'to' => $to, 'summary' => $summary, 'top_pages' => $pages, 'sources' => $refs ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+            return;
+        }
+
+        WP_CLI::line( sprintf( 'Bunseki: %s – %s (%d days)', $from, $to, $days ) );
+        WP_CLI\Utils\format_items( $format, $summary, [ 'metric', 'value', 'change' ] );
+        WP_CLI::line( '' );
+        WP_CLI::line( 'Top pages:' );
+        WP_CLI\Utils\format_items( $format, (array) $pages, [ 'url', 'views' ] );
+        WP_CLI::line( '' );
+        WP_CLI::line( 'Sources:' );
+        WP_CLI\Utils\format_items( $format, (array) $refs, [ 'source', 'views' ] );
+    }
+
+    /**
+     * Runs pending database changes of Bunseki.
+     *
+     * Page views only make changes that the database can do instantly. If the
+     * statistics table is too large for that, run this command once. It adds the
+     * missing columns while the table stays usable (online change where possible).
+     *
+     * ## EXAMPLES
+     *
+     *     wp bunseki migrate
+     */
+    public function migrate( $args = [], $assoc_args = [] ) {
+        if ( bunseki_has_v3_columns() && ! get_option( 'bunseki_migration_pending' ) ) {
+            WP_CLI::success( 'Database is up to date.' );
+            return;
+        }
+        WP_CLI::line( 'Changing the statistics table – on large tables this can take a while...' );
+        if ( ! bunseki_migrate_db( true ) ) {
+            global $wpdb;
+            WP_CLI::error( 'Migration failed: ' . $wpdb->last_error );
+        }
+        update_option( 'bunseki_version', BUNSEKI_VERSION );
+        bunseki_clear_dashboard_cache();
+        WP_CLI::success( 'Database updated. Post views and Core Web Vitals are recorded from now on.' );
+    }
+
+    /**
+     * Builds the daily summaries (dashboard totals, chart, categories).
+     *
+     * Normally WP-Cron does this in the background, 7 days per run. Use this
+     * command to build all missing days at once, or to rebuild a period.
+     *
+     * ## OPTIONS
+     *
+     * [--from=<date>]
+     * : Rebuild every day from this local date (Y-m-d) up to yesterday.
+     *
+     * ## EXAMPLES
+     *
+     *     wp bunseki rollup
+     *     wp bunseki rollup --from=2026-01-01
+     */
+    public function rollup( $args = [], $assoc_args = [] ) {
+        if ( ! empty( $assoc_args['from'] ) ) {
+            $from = (string) $assoc_args['from'];
+            if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $from ) ) {
+                WP_CLI::error( 'Use --from=YYYY-MM-DD.' );
+            }
+            $dates = [];
+            $d     = new DateTimeImmutable( $from );
+            $y     = new DateTimeImmutable( Bunseki_Helper::local_date( time() - DAY_IN_SECONDS ) );
+            while ( $d <= $y ) {
+                $dates[] = $d->format( 'Y-m-d' );
+                $d       = $d->modify( '+1 day' );
+            }
+        } else {
+            $dates = bunseki_missing_rollup_days();
+        }
+
+        if ( ! $dates ) {
+            WP_CLI::success( 'All daily summaries are up to date.' );
+            return;
+        }
+
+        $progress = WP_CLI\Utils\make_progress_bar( 'Building daily summaries', count( $dates ) );
+        foreach ( $dates as $date ) {
+            bunseki_rollup_day( $date );
+            $progress->tick();
+        }
+        $progress->finish();
+
+        bunseki_rollup_dates( [ $dates[0] ] ); // updates the first-day marker and clears the cache
+        WP_CLI::success( sprintf( '%d days summarized.', count( $dates ) ) );
     }
 }
 

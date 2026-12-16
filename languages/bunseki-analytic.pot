@@ -1,0 +1,757 @@
+# Bunseki Analytic
+# This file is distributed under the same license as the Bunseki Analytic plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bunseki Analytic 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bunseki-analytic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: bunseki-analytic\n"
+
+#: bunseki-analytic.php:209 inc/admin.php:722 inc/admin.php:741 inc/features.php:111
+msgid "Visitors"
+msgstr ""
+
+#: bunseki-analytic.php:210 inc/admin.php:476 inc/admin.php:692 inc/admin.php:742 inc/features.php:110
+msgid "Views"
+msgstr ""
+
+#: bunseki-analytic.php:213
+msgid "Open Full Dashboard"
+msgstr ""
+
+#. translators: %s: number of visitors
+#: bunseki-analytic.php:237
+#, php-format
+msgid "📊 Bunseki: Your Weekly Traffic Report (%s Visitors)"
+msgstr ""
+
+#. translators: 1: number of visitors, 2: change in percent compared to the week before
+#: bunseki-analytic.php:244
+#, php-format
+msgid "Visitors: %1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: number of pageviews, 2: change in percent compared to the week before
+#: bunseki-analytic.php:250
+#, php-format
+msgid "Pageviews: %1$s (%2$s)"
+msgstr ""
+
+#: bunseki-analytic.php:265
+msgid "Top pages:"
+msgstr ""
+
+#: bunseki-analytic.php:271
+msgid "Hello!"
+msgstr ""
+
+#: bunseki-analytic.php:272
+msgid "Here is your weekly traffic summary (last 7 days compared to the 7 days before):"
+msgstr ""
+
+#: bunseki-analytic.php:275
+msgid "Your Bunseki Analytic Plugin"
+msgstr ""
+
+#: bunseki-analytic.php:300
+msgid "Click the button below to opt-out of all statistical tracking on this website."
+msgstr ""
+
+#: bunseki-analytic.php:301
+msgid "Tracking disabled successfully."
+msgstr ""
+
+#: bunseki-analytic.php:302
+msgid "Disable Tracking"
+msgstr ""
+
+#: inc/admin.php:25
+msgid "Request failed"
+msgstr ""
+
+#: inc/admin.php:26
+msgid "route not found"
+msgstr ""
+
+#: inc/admin.php:27
+msgid "Please enter a path!"
+msgstr ""
+
+#: inc/admin.php:28
+msgid "Reading file and processing first lines..."
+msgstr ""
+
+#. translators: %d: number of log lines
+#: inc/admin.php:30
+#, php-format
+msgid "%d lines parsed and imported..."
+msgstr ""
+
+#. translators: %d: number of log lines
+#: inc/admin.php:32
+#, php-format
+msgid "Import complete! (%d lines)"
+msgstr ""
+
+#. translators: %d: number of log lines
+#: inc/admin.php:33
+msgid "Unknown error"
+msgstr ""
+
+#: inc/admin.php:34
+msgid "Error: "
+msgstr ""
+
+#: inc/admin.php:35
+msgid "Response could not be read (JSON). Check PHP error log / browser console."
+msgstr ""
+
+#: inc/admin.php:46 inc/admin.php:46 inc/admin.php:986
+msgid "Dashboard"
+msgstr ""
+
+#: inc/admin.php:47 inc/admin.php:47 inc/admin.php:443 inc/admin.php:987
+msgid "Log Importer"
+msgstr ""
+
+#: inc/admin.php:86 inc/admin.php:305 inc/admin.php:322 inc/admin.php:1036
+msgid "Access denied."
+msgstr ""
+
+#: inc/admin.php:286
+msgid "Compared to the period before"
+msgstr ""
+
+#: inc/admin.php:422
+msgid "Last 30 Days"
+msgstr ""
+
+#: inc/admin.php:423
+msgid "Last 60 Days"
+msgstr ""
+
+#: inc/admin.php:424
+msgid "Last 90 Days"
+msgstr ""
+
+#: inc/admin.php:425
+msgid "Last 120 Days"
+msgstr ""
+
+#: inc/admin.php:426
+msgid "All Time"
+msgstr ""
+
+#: inc/admin.php:429
+msgid "Refresh"
+msgstr ""
+
+#: inc/admin.php:430
+msgid "Export CSV"
+msgstr ""
+
+#: inc/admin.php:431
+msgid "Live"
+msgstr ""
+
+#: inc/admin.php:437
+msgid "Overview"
+msgstr ""
+
+#: inc/admin.php:438
+msgid "Content & Engagement"
+msgstr ""
+
+#: inc/admin.php:439
+msgid "Categories & Tags"
+msgstr ""
+
+#: inc/admin.php:440
+msgid "Marketing & UTM"
+msgstr ""
+
+#: inc/admin.php:441
+msgid "Acquisition & Tech"
+msgstr ""
+
+#: inc/admin.php:442
+msgid "Settings"
+msgstr ""
+
+#: inc/admin.php:448
+msgid "Tracking Health"
+msgstr ""
+
+#: inc/admin.php:451
+msgid "Live tracking active"
+msgstr ""
+
+#: inc/admin.php:451
+msgid "No live hits in the last 3 hours - check the endpoint, caching and firewall rules"
+msgstr ""
+
+#. translators: %s: time difference
+#: inc/admin.php:453
+#, php-format
+msgid "Last live hit: %s ago"
+msgstr ""
+
+#. translators: %s: time difference
+#: inc/admin.php:453
+msgid "Last live hit: none in the last 24 h"
+msgstr ""
+
+#: inc/admin.php:454
+msgid "live views (24 h)"
+msgstr ""
+
+#. translators: %s: time difference
+#: inc/admin.php:455
+#, php-format
+msgid "Last bot hit: %s ago"
+msgstr ""
+
+#. translators: %s: time difference
+#: inc/admin.php:455
+msgid "No bot hits yet"
+msgstr ""
+
+#: inc/admin.php:459
+msgid "Test endpoint"
+msgstr ""
+
+#. translators: %s: Time range
+#: inc/admin.php:474
+#, php-format
+msgid "Visitors (%s)"
+msgstr ""
+
+#: inc/admin.php:479
+msgid "Avg. Time on Page"
+msgstr ""
+
+#: inc/admin.php:481
+msgid "Active time in tab"
+msgstr ""
+
+#: inc/admin.php:484
+msgid "Bounce Rate"
+msgstr ""
+
+#: inc/admin.php:486
+msgid "Visits with only one page (last 7 days)"
+msgstr ""
+
+#: inc/admin.php:489
+msgid "Bot Hits"
+msgstr ""
+
+#: inc/admin.php:491
+msgid "Scanner & AI"
+msgstr ""
+
+#. translators: %s: Time range
+#: inc/admin.php:504
+#, php-format
+msgid "Traffic Stream (%s)"
+msgstr ""
+
+#. translators: %s: Time range
+#: inc/admin.php:506
+msgid "Human Visitors"
+msgstr ""
+
+#: inc/admin.php:507
+msgid "Bots & Crawlers"
+msgstr ""
+
+#: inc/admin.php:508
+msgid "Note"
+msgstr ""
+
+#: inc/admin.php:532
+msgid "Notes"
+msgstr ""
+
+#: inc/admin.php:533
+msgid "Mark events like a server move or a big import, so spikes and dips can be explained later. Notes appear as markers in the chart."
+msgstr ""
+
+#: inc/admin.php:538
+msgid "e.g. Server move"
+msgstr ""
+
+#: inc/admin.php:539
+msgid "Add note"
+msgstr ""
+
+#: inc/admin.php:547
+msgid "Delete"
+msgstr ""
+
+#: inc/admin.php:560
+msgid "Live Right Now"
+msgstr ""
+
+#: inc/admin.php:573
+msgid "Top Content (by Clicks)"
+msgstr ""
+
+#: inc/admin.php:588
+msgid "Highest Time on Page (Top 5)"
+msgstr ""
+
+#: inc/admin.php:590 inc/admin.php:638 inc/admin.php:648
+msgid "Not enough data yet..."
+msgstr ""
+
+#: inc/admin.php:605
+msgid "Top Search Terms"
+msgstr ""
+
+#: inc/admin.php:607
+msgid "No search data..."
+msgstr ""
+
+#: inc/admin.php:612
+msgid "Hits"
+msgstr ""
+
+#: inc/admin.php:622
+msgid "Lost Chances (0 Hits)"
+msgstr ""
+
+#: inc/admin.php:635
+msgid "Entry Pages"
+msgstr ""
+
+#: inc/admin.php:636
+msgid "First page of a visit (one visitor on one day, last 7 days)."
+msgstr ""
+
+#: inc/admin.php:645
+msgid "Exit Pages"
+msgstr ""
+
+#: inc/admin.php:646
+msgid "Last page of a visit."
+msgstr ""
+
+#: inc/admin.php:657
+msgid "404 Errors of Visitors"
+msgstr ""
+
+#: inc/admin.php:658
+msgid "Pages that real visitors could not find. \"Internal\" counts visits that came from a link on your own site – those links are broken."
+msgstr ""
+
+#: inc/admin.php:661
+msgid "URL"
+msgstr ""
+
+#: inc/admin.php:662
+msgid "Internal"
+msgstr ""
+
+#: inc/admin.php:663
+msgid "Total"
+msgstr ""
+
+#: inc/admin.php:665
+msgid "No 404 errors of visitors. 🎉"
+msgstr ""
+
+#: inc/admin.php:681
+msgid "Live-tracked views of posts, summed per category and tag (completed days of the selected range). A post with several categories counts for each of them."
+msgstr ""
+
+#: inc/admin.php:683
+msgid "Categories"
+msgstr ""
+
+#: inc/admin.php:683
+msgid "Tags"
+msgstr ""
+
+#: inc/admin.php:690 inc/admin.php:939
+msgid "Name"
+msgstr ""
+
+#: inc/admin.php:691
+msgid "Posts"
+msgstr ""
+
+#: inc/admin.php:694
+msgid "No data yet – views are assigned to posts from version 1.4.0 on and summed up once a day."
+msgstr ""
+
+#: inc/admin.php:714 inc/admin.php:933
+msgid "Goals"
+msgstr ""
+
+#: inc/admin.php:716
+msgid "No goals defined yet. Add them in the Settings tab (e.g. a \"Thank you\" page or the event \"Outbound Link\")."
+msgstr ""
+
+#: inc/admin.php:720
+msgid "Goal"
+msgstr ""
+
+#: inc/admin.php:721
+msgid "Reached"
+msgstr ""
+
+#: inc/admin.php:723
+msgid "Conversion Rate"
+msgstr ""
+
+#: inc/admin.php:727 inc/admin.php:952
+msgid "Page"
+msgstr ""
+
+#: inc/admin.php:727 inc/admin.php:953
+msgid "Event"
+msgstr ""
+
+#: inc/admin.php:737
+msgid "Campaigns & Marketing (UTM Source)"
+msgstr ""
+
+#: inc/admin.php:740
+msgid "Campaign / Source"
+msgstr ""
+
+#: inc/admin.php:744
+msgid "No UTM campaigns tracked yet. Add ?utm_source=newsletter to your links!"
+msgstr ""
+
+#: inc/admin.php:756
+msgid "Custom Events & Downloads"
+msgstr ""
+
+#: inc/admin.php:759
+msgid "Event Type"
+msgstr ""
+
+#: inc/admin.php:760
+msgid "Target / Value"
+msgstr ""
+
+#: inc/admin.php:761
+msgid "Triggered"
+msgstr ""
+
+#: inc/admin.php:763
+msgid "No events tracked yet. Clicks on external links and downloads (.pdf, .zip) will appear here automatically!"
+msgstr ""
+
+#: inc/admin.php:777
+msgid "Core Web Vitals (75th percentile, last 7 days)"
+msgstr ""
+
+#: inc/admin.php:778
+msgid "Measured in the browsers of your visitors (Chromium-based browsers report all three values). Green = good, orange = needs improvement, red = poor."
+msgstr ""
+
+#. translators: %s: number of measurements
+#: inc/admin.php:793
+#, php-format
+msgid "%s measurements"
+msgstr ""
+
+#: inc/admin.php:801
+msgid "Traffic Sources"
+msgstr ""
+
+#: inc/admin.php:816
+msgid "Top Bots"
+msgstr ""
+
+#: inc/admin.php:833
+msgid "Top Languages"
+msgstr ""
+
+#: inc/admin.php:833
+msgid "Devices"
+msgstr ""
+
+#: inc/admin.php:843
+msgid "Bot 404"
+msgstr ""
+
+#: inc/admin.php:862
+msgid "Security & Firewall"
+msgstr ""
+
+#: inc/admin.php:867
+msgid "Block AI-Scrapers & Bad Bots"
+msgstr ""
+
+#: inc/admin.php:869
+msgid "When activated, Bunseki acts as a firewall. It instantly returns a 403 Forbidden status to known AI training bots (like GPTBot, ClaudeBot, ByteSpider) and aggressive generic scrapers. This protects your content and saves massive server bandwidth. Good bots (Google, Bing) are still allowed."
+msgstr ""
+
+#: inc/admin.php:871
+msgid "Also block (one user agent fragment per line):"
+msgstr ""
+
+#: inc/admin.php:874
+msgid "Never block (one user agent fragment per line), e.g. your uptime monitor:"
+msgstr ""
+
+#: inc/admin.php:876
+msgid "Matching ignores upper and lower case. The lists only apply while the firewall is on."
+msgstr ""
+
+#: inc/admin.php:880
+msgid "Data Retention"
+msgstr ""
+
+#: inc/admin.php:881
+msgid "Keep detailed raw data for:"
+msgstr ""
+
+#: inc/admin.php:887
+msgid "Forever"
+msgstr ""
+
+#: inc/admin.php:894
+msgid "Older page views, events and bot hits are deleted once a day. Daily totals (visitors, views, chart, categories) are kept, so long-term statistics stay available."
+msgstr ""
+
+#: inc/admin.php:901
+msgid "Delete all statistics when the plugin is deleted"
+msgstr ""
+
+#: inc/admin.php:903
+msgid "Off by default: deactivating or deleting Bunseki keeps your data. Turn this on only if you want the tables and settings removed together with the plugin."
+msgstr ""
+
+#: inc/admin.php:909
+msgid "Weekly E-Mail Report"
+msgstr ""
+
+#: inc/admin.php:913
+msgid "Send a weekly report"
+msgstr ""
+
+#: inc/admin.php:915
+msgid "Recipients (comma separated):"
+msgstr ""
+
+#: inc/admin.php:917
+msgid "Empty = the administration e-mail address. The report contains visitors and views of the last 7 days compared to the week before, plus the top 5 pages."
+msgstr ""
+
+#: inc/admin.php:921
+msgid "GDPR / DSGVO Opt-Out"
+msgstr ""
+
+#: inc/admin.php:922
+msgid "Bunseki is highly privacy-focused. However, to provide a legally compliant privacy policy, you can allow users to opt-out of tracking entirely."
+msgstr ""
+
+#: inc/admin.php:923
+msgid "Simply copy this shortcode and paste it anywhere on your Privacy Policy page:"
+msgstr ""
+
+#: inc/admin.php:925
+msgid "A suggested text for your privacy policy is available under Settings → Privacy → Policy Guide."
+msgstr ""
+
+#: inc/admin.php:929 inc/admin.php:1017
+msgid "Save Settings"
+msgstr ""
+
+#: inc/admin.php:934
+msgid "A goal is reached when a visitor opens a page or triggers an event. Page: a path like /thank-you (end it with * to include all pages below it). Event: the event name, optionally with a value after a colon; end the value with * to match only its beginning, e.g. \"Outbound Link: https://example.com*\"."
+msgstr ""
+
+#: inc/admin.php:940
+msgid "Type"
+msgstr ""
+
+#: inc/admin.php:941
+msgid "Page path or event"
+msgstr ""
+
+#: inc/admin.php:960
+msgid "Save Goals"
+msgstr ""
+
+#: inc/admin.php:965
+msgid "For Developers"
+msgstr ""
+
+#: inc/admin.php:966
+msgid "Other plugins and themes can record events from PHP (for example redirects or live searches):"
+msgstr ""
+
+#: inc/admin.php:968
+msgid "In JavaScript:"
+msgstr ""
+
+#: inc/admin.php:970
+msgid "WP-CLI (as the PHP-FPM user of the site):"
+msgstr ""
+
+#: inc/admin.php:994
+msgid "Import an access log"
+msgstr ""
+
+#: inc/admin.php:995
+msgid "Imports Apache or Nginx access logs (combined format) into the Bunseki tables. The file is read in chunks, so large logs do not run into PHP time or memory limits. Days that already have live-tracked data only get bot hits, so pageviews are not counted twice."
+msgstr ""
+
+#: inc/admin.php:996
+msgid "Absolute server path to the .log file:"
+msgstr ""
+
+#: inc/admin.php:999
+msgid "Example: "
+msgstr ""
+
+#: inc/admin.php:1001
+msgid "Read & Process Log"
+msgstr ""
+
+#: inc/admin.php:1004
+msgid "Start..."
+msgstr ""
+
+#: inc/admin.php:1012
+msgid "Automatic Background Import (Cron)"
+msgstr ""
+
+#: inc/admin.php:1015
+msgid "Enter a path here so Bunseki automatically imports new logs every 12 hours."
+msgstr ""
+
+#: inc/admin.php:1021
+msgid "WP-CLI"
+msgstr ""
+
+#: inc/admin.php:1022
+msgid "For very large or compressed logs (.gz), run the import on the server as the PHP-FPM user of the site:"
+msgstr ""
+
+#: inc/admin.php:1048
+msgid "Invalid file path."
+msgstr ""
+
+#: inc/admin.php:1054
+msgid "File not found or server permissions (open_basedir) block reading."
+msgstr ""
+
+#: inc/admin.php:1057
+msgid "Compressed .gz logs can only be imported via WP-CLI: wp bunseki parse_log <file>"
+msgstr ""
+
+#: inc/admin.php:1062
+msgid "Could not open file."
+msgstr ""
+
+#: inc/admin.php:1081 inc/cli.php:86
+msgid "DATABASE ERROR: "
+msgstr ""
+
+#: inc/cli.php:39
+msgid "No file specified."
+msgstr ""
+
+#. translators: %s: file path
+#: inc/cli.php:46
+#, php-format
+msgid "Skipping: File not found -> %s"
+msgstr ""
+
+#. translators: %s: file path
+#: inc/cli.php:61
+#, php-format
+msgid "Could not open file: %s"
+msgstr ""
+
+#. translators: 1: file path, 2: byte offset
+#: inc/cli.php:67
+#, php-format
+msgid "Starting import of: %1$s (Offset: %2$s)"
+msgstr ""
+
+#. translators: 1: lines read, 2: lines parsed
+#: inc/cli.php:80
+#, php-format
+msgid "%1$d read | %2$d imported..."
+msgstr ""
+
+#. translators: 1: file path, 2: lines read, 3: lines parsed
+#: inc/cli.php:101
+#, php-format
+msgid "  -> %1$s: %2$d read, %3$d imported."
+msgstr ""
+
+#: inc/cli.php:107
+msgid "✅ All provided files successfully processed! Cache cleared."
+msgstr ""
+
+#: inc/cli.php:121
+msgid "Delete ALL Bunseki statistics?"
+msgstr ""
+
+#: inc/cli.php:139
+msgid "✅ Bunseki database & cache completely cleared! System ready for fresh import."
+msgstr ""
+
+#: inc/features.php:20
+msgid "This website uses Bunseki Analytic to count visits. The statistics are stored only in the database of this website; no data is sent to third parties."
+msgstr ""
+
+#: inc/features.php:21
+msgid "For each page view the following is stored: the address of the page, the referring website, campaign parameters (utm_source), device type, operating system, browser, browser language, screen width, loading times and the time spent on the page."
+msgstr ""
+
+#: inc/features.php:22
+msgid "Your IP address is not stored. To count visitors, a daily changing code is calculated from the IP address, the browser identifier and the date. It cannot be used to recognize you on another day. For abuse protection the server keeps short-lived temporary files for a few minutes."
+msgstr ""
+
+#: inc/features.php:23
+msgid "Bunseki sets no cookie of its own for tracking. If your browser sends \"Do Not Track\", nothing is recorded. You can also turn off the statistics with the opt-out button on this page; it sets the cookie \"bunseki_dnt\" for one year."
+msgstr ""
+
+#: inc/features.php:59
+msgid "Views (30 days)"
+msgstr ""
+
+#: inc/features.php:86
+msgid "Bunseki: last 30 days"
+msgstr ""
+
+#: inc/features.php:122
+msgid "Live-tracked views of this post (log imports are not assigned to posts)."
+msgstr ""
+
+#: inc/install.php:120
+msgid "Invalid log path."
+msgstr ""
+
+#: inc/install.php:410
+msgid "The statistics table is too large to be changed during a page view. Please run this command once on the server (as the PHP-FPM user of the site). Until then, post views and Core Web Vitals are not recorded; everything else keeps working."
+msgstr ""
+
+#. translators: %s: number of days
+#: inc/admin.php:468
+#, php-format
+msgid "Daily summaries are being built in the background (%s day left). Until then the figures are read from the raw data."
+msgid_plural "Daily summaries are being built in the background (%s days left). Until then the figures are read from the raw data."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of years
+#: inc/admin.php:889
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""

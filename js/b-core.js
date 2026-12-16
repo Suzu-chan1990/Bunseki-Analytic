@@ -2,7 +2,7 @@
  * Bunseki Analytic – Frontend Tracker
  *
  * Sends one beacon per pageview, a heartbeat every 30 s and a final ping on
- * page hide. Respects Do Not Track and the bunseki_dnt opt-out cookie.
+ * page hide (with Core Web Vitals). Respects Do Not Track and the bunseki_dnt opt-out cookie.
  * Public API: bunseki.track( name, value ) for custom events.
  *
  * @since 1.2.0
@@ -73,6 +73,32 @@
     readPerf();
 
     // ----------------------------------------------------------------
+    // 3b. Core Web Vitals (LCP, CLS, INP) via PerformanceObserver
+    //     LCP: last candidate; CLS: sum of shifts without recent input (x 1000);
+    //     INP: slowest interaction seen so far. Sent with the heartbeat / final ping.
+    // ----------------------------------------------------------------
+    var vitals = { lcp: 0, cls: 0, inp: 0 };
+    function observe( type, cb, opts ) {
+        try {
+            var po = new PerformanceObserver( function ( list ) {
+                list.getEntries().forEach( cb );
+            } );
+            po.observe( Object.assign( { type: type, buffered: true }, opts || {} ) );
+        } catch ( e ) {}
+    }
+    if ( window.PerformanceObserver ) {
+        observe( 'largest-contentful-paint', function ( e ) {
+            vitals.lcp = Math.round( e.renderTime || e.loadTime || e.startTime );
+        } );
+        observe( 'layout-shift', function ( e ) {
+            if ( ! e.hadRecentInput ) vitals.cls += e.value;
+        } );
+        observe( 'event', function ( e ) {
+            if ( e.interactionId ) vitals.inp = Math.max( vitals.inp, Math.round( e.duration ) );
+        }, { durationThreshold: 16 } );
+    }
+
+    // ----------------------------------------------------------------
     // 4. URL parameters (UTM & search)
     // ----------------------------------------------------------------
     var params       = new URLSearchParams( window.location.search );
@@ -100,6 +126,7 @@
         ttfb     : ttfb,
         load     : load,
         status   : config.status || 200,
+        pid      : config.post_id || 0,
         utm      : params.get( 'utm_source' ) || '',
         search   : search_term,
         found    : search_count,
@@ -121,6 +148,9 @@
         if ( is_final ) {
             data.duration  = Math.round( active_time / 1000 );
             data.is_update = 1;
+            data.lcp       = vitals.lcp;
+            data.cls       = Math.round( vitals.cls * 1000 );
+            data.inp       = vitals.inp;
         } else {
             data.is_update = 0;
         }
@@ -212,6 +242,7 @@
     window.addEventListener( 'pageshow', function ( e ) {
         if ( e.persisted ) {
             active_time   = 0;
+            vitals        = { lcp: 0, cls: 0, inp: 0 };
             last_time     = Date.now();
             last_activity = Date.now();
             data.duration = 0;

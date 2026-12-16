@@ -1,277 +1,758 @@
+# Bunseki Analytic
+# This file is distributed under the same license as the Bunseki Analytic plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bunseki Analytic 1.0\n"
-"Language: de_DE\n"
+"Project-Id-Version: Bunseki Analytic 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bunseki-analytic\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: bunseki-analytic\n"
 
-msgid "Dashboard"
-msgstr "Dashboard"
+#: bunseki-analytic.php:209 inc/admin.php:722 inc/admin.php:741 inc/features.php:111
+msgid "Visitors"
+msgstr "Besucher"
 
-msgid "Log Importer"
-msgstr "Log Importer"
-
-msgid "Overview"
-msgstr "🏠 Übersicht"
-
-msgid "Content & Engagement"
-msgstr "🎬 Content & Engagement"
-
-msgid "Acquisition & Tech"
-msgstr "📡 Akquise & Technik"
-
-
-
+#: bunseki-analytic.php:210 inc/admin.php:476 inc/admin.php:692 inc/admin.php:742 inc/features.php:110
 msgid "Views"
 msgstr "Views"
 
-msgid "Avg. Time on Page"
-msgstr "Ø Verweildauer"
-
-msgid "Active time in tab"
-msgstr "Aktive Zeit im Tab"
-
-msgid "Bot Hits"
-msgstr "Bot Hits"
-
-msgid "Scanner & AI"
-msgstr "Scanner & AI"
-
-msgid "Live"
-msgstr "Live"
-
-msgid "Refresh"
-msgstr "Refresh"
-
-
-
-msgid "Human Visitors"
-msgstr "Menschliche Besucher"
-
-msgid "Bots & Crawlers"
-msgstr "Bots & Crawler"
-
-msgid "Live Right Now"
-msgstr "Jetzt gerade Live"
-
-msgid "Top Content (by Clicks)"
-msgstr "Top Content (Nach Klicks)"
-
-msgid "Not enough data yet..."
-msgstr "Noch nicht genug Daten..."
-
-msgid "Highest Time on Page (Top 5)"
-msgstr "Höchste Verweildauer (Top 5)"
-
-msgid "Top Search Terms"
-msgstr "Top Suchbegriffe"
-
-msgid "No search data..."
-msgstr "Keine Suchdaten..."
-
-msgid "Hits"
-msgstr "Treffer"
-
-msgid "Lost Chances (0 Hits)"
-msgstr "Verlorene Chancen (0 Treffer)"
-
-msgid "Traffic Sources"
-msgstr "Traffic-Quellen"
-
-msgid "Top Bots"
-msgstr "Top Bots"
-
-msgid "Top Languages"
-msgstr "Top Sprachen"
-
-msgid "Devices"
-msgstr "Devices"
-
-msgid "Bot 404"
-msgstr "Bot 404"
-
-msgid "Start Import"
-msgstr "Import starten"
-
-msgid "Absolute server path to the .log file:"
-msgstr "Absoluter Server-Pfad zur .log Datei:"
-
-msgid "Example: "
-msgstr "Beispiel: "
-
-msgid "Read & Process Log"
-msgstr "Log einlesen & verarbeiten"
-
-msgid "Automatic Background Import (Cron)"
-msgstr "Automatischer Hintergrund-Import (Cron)"
-
-msgid "Enter a path here so Bunseki automatically imports new logs every 12 hours."
-msgstr "Hinterlege hier einen Pfad, damit Bunseki neue Logs automatisch alle 12 Stunden einliest."
-
-msgid "Save Auto-Path"
-msgstr "Auto-Pfad speichern"
-
-msgid "Disable Live Bot Tracker"
-msgstr "Live Bot-Tracker deaktivieren"
-
-msgid "Check this box if you import server logs <strong>manually</strong> or via cron. This prevents bots from being counted twice (once live, once in the log)."
-msgstr "Setze hier einen Haken, wenn du Server-Logs <strong>manuell</strong> oder per Cron importierst. Das verhindert, dass Bots doppelt gezählt werden (1x Live, 1x im Log)."
-
-msgid "Save Settings"
-msgstr "Einstellungen speichern"
-
-msgid "Start..."
-msgstr "Start..."
-
-msgid "Please enter a path!"
-msgstr "Bitte gib einen Pfad an!"
-
-msgid "Reading file and processing first lines..."
-msgstr "Lese Datei und verarbeite erste Zeilen..."
-
-msgid "lines parsed and imported..."
-msgstr "Zeilen analysiert und importiert..."
-
-msgid "Import complete! ("
-msgstr "Import abgeschlossen! ("
-
-msgid "lines)"
-msgstr "Zeilen)"
-
-msgid "Error: "
-msgstr "Fehler: "
-
-msgid "Response could not be read (JSON). Check PHP error log / browser console."
-msgstr "Antwort konnte nicht gelesen werden (JSON). Prüfe PHP-Fehlerlog / Browser-Konsole."
-
-msgid "Access denied."
-msgstr "Zugriff verweigert."
-
-msgid "Invalid file path."
-msgstr "Ungültiger Dateipfad."
-
-msgid "File not found or server permissions (open_basedir) block reading."
-msgstr "Datei nicht gefunden oder Serverrechte (open_basedir) blockieren das Lesen."
-
-msgid "Could not open file."
-msgstr "Konnte Datei nicht öffnen."
-
-msgid "Unknown error"
-msgstr "Unbekannter Fehler"
-
-msgid "Usage: wp bunseki import <path-to-file>"
-msgstr "Benutzung: wp bunseki import <pfad-zur-datei>"
-
-msgid "File not found or not readable: "
-msgstr "Datei nicht gefunden oder nicht lesbar: "
-
-msgid "Importing log file: "
-msgstr "Importiere Log-Datei: "
-
-msgid "File size: "
-msgstr "Dateigröße: "
-
-msgid "Progress: %d lines processed..."
-msgstr "Fortschritt: %d Zeilen verarbeitet..."
-
-msgid "Import complete! %d lines successfully processed."
-msgstr "Import abgeschlossen! %d Zeilen erfolgreich verarbeitet."
-
-msgid "Auto-import started..."
-msgstr "Auto-Import gestartet..."
-
-msgid "No path configured in settings."
-msgstr "Kein Pfad in den Einstellungen hinterlegt."
-
-msgid "Auto-import complete."
-msgstr "Auto-Import abgeschlossen."
-
-msgid "Error reading file."
-msgstr "Fehler beim Lesen der Datei."
-
-msgid "Last 30 Days"
-msgstr "Letzte 30 Tage"
-
-msgid "Last 60 Days"
-msgstr "Letzte 60 Tage"
-
-msgid "Last 90 Days"
-msgstr "Letzte 90 Tage"
-
-msgid "Last 120 Days"
-msgstr "Letzte 120 Tage"
-
-msgid "All Time"
-msgstr "Komplett"
-
-msgid "Visitors (%s)"
-msgstr "Besucher (%s)"
-
-msgid "Traffic Stream (%s)"
-msgstr "Traffic-Verlauf (%s)"
-
-msgid "Export CSV"
-msgstr "CSV Exportieren"
-
-msgid "Settings"
-msgstr "Einstellungen"
-
-msgid "Security & Firewall"
-msgstr "Sicherheit & Firewall"
-
-msgid "Block AI-Scrapers & Bad Bots"
-msgstr "KI-Scraper & Bad Bots blockieren"
-
-msgid "When activated, Bunseki acts as a firewall. It instantly returns a 403 Forbidden status to known AI training bots (like GPTBot, ClaudeBot, ByteSpider) and aggressive generic scrapers. This protects your content and saves massive server bandwidth. Good bots (Google, Bing) are still allowed."
-msgstr "Wenn aktiviert, agiert Bunseki als Firewall. Es blockiert sofort bekannte KI-Trainings-Bots (wie GPTBot, ClaudeBot, ByteSpider) sowie aggressive generische Scraper mit einem 403 Forbidden Status. Das schützt deine Inhalte und spart massiv Server-Ressourcen. Gute Bots (Google, Bing) sind weiterhin erlaubt."
-
-msgid "GDPR / DSGVO Opt-Out"
-msgstr "DSGVO / GDPR Opt-Out"
-
-msgid "Bunseki is highly privacy-focused. However, to provide a legally compliant privacy policy, you can allow users to opt-out of tracking entirely."
-msgstr "Bunseki ist extrem datenschutzfreundlich. Um jedoch eine 100% rechtssichere Datenschutzerklärung anzubieten, kannst du Nutzern die Möglichkeit geben, dem Tracking komplett zu widersprechen."
-
-msgid "Simply copy this shortcode and paste it anywhere on your Privacy Policy page:"
-msgstr "Kopiere einfach diesen Shortcode und füge ihn auf deiner Datenschutz-Seite ein:"
-
-msgid "Click the button below to opt-out of all statistical tracking on this website."
-msgstr "Klicke auf den Button unten, um dem statistischen Tracking auf dieser Website zu widersprechen."
-
-msgid "Disable Tracking"
-msgstr "Tracking deaktivieren"
-
-msgid "Tracking disabled successfully."
-msgstr "Tracking erfolgreich deaktiviert."\n\nmsgid "Open Full Dashboard"
+#: bunseki-analytic.php:213
+msgid "Open Full Dashboard"
 msgstr "Vollständiges Dashboard öffnen"
 
-msgid "Marketing & UTM"
-msgstr "Marketing & UTM"
-
-msgid "Campaigns & Marketing (UTM Source)"
-msgstr "Kampagnen & Marketing (UTM Source)"
-
-msgid "Campaign / Source"
-msgstr "Kampagne / Quelle"
-
-msgid "No UTM campaigns tracked yet. Add ?utm_source=newsletter to your links!"
-msgstr "Noch keine UTM-Kampagnen erfasst. Hänge ?utm_source=newsletter an deine Links an!"\n\n\nmsgid "Custom Events & Downloads"
-msgstr "Individuelle Events & Downloads"
-
-msgid "Event Type"
-msgstr "Ereignistyp"
-
-msgid "Target / Value"
-msgstr "Ziel / Wert"
-
-msgid "Triggered"
-msgstr "Ausgelöst"
-
-msgid "No events tracked yet. Clicks on external links and downloads (.pdf, .zip) will appear here automatically!"
-msgstr "Noch keine Events erfasst. Klicks auf externe Links und Downloads (.pdf, .zip) erscheinen hier vollautomatisch!"
-
+#. translators: %s: number of visitors
+#: bunseki-analytic.php:237
+#, php-format
 msgid "📊 Bunseki: Your Weekly Traffic Report (%s Visitors)"
 msgstr "📊 Bunseki: Dein wöchentlicher Traffic-Bericht (%s Besucher)"
 
-msgid "Hello!\n\nHere is your weekly traffic summary:\n\nVisitors: %1$s\nPageviews: %2$s\n\nLog in to your dashboard for more details.\n\nYour Bunseki Analytic Plugin"
-msgstr "Hallo!\n\nHier ist deine wöchentliche Traffic-Zusammenfassung:\n\nBesucher: %1$s\nAufrufe: %2$s\n\nLogge dich in dein Dashboard ein, um mehr Details zu sehen.\n\nDein Bunseki Analytic Plugin"\n
+#. translators: 1: number of visitors, 2: change in percent compared to the week before
+#: bunseki-analytic.php:244
+#, php-format
+msgid "Visitors: %1$s (%2$s)"
+msgstr "Besucher: %1$s (%2$s)"
+
+#. translators: 1: number of pageviews, 2: change in percent compared to the week before
+#: bunseki-analytic.php:250
+#, php-format
+msgid "Pageviews: %1$s (%2$s)"
+msgstr "Seitenaufrufe: %1$s (%2$s)"
+
+#: bunseki-analytic.php:265
+msgid "Top pages:"
+msgstr "Top-Seiten:"
+
+#: bunseki-analytic.php:271
+msgid "Hello!"
+msgstr "Hallo!"
+
+#: bunseki-analytic.php:272
+msgid "Here is your weekly traffic summary (last 7 days compared to the 7 days before):"
+msgstr "Hier ist deine wöchentliche Zusammenfassung (letzte 7 Tage im Vergleich zu den 7 Tagen davor):"
+
+#: bunseki-analytic.php:275
+msgid "Your Bunseki Analytic Plugin"
+msgstr "Dein Bunseki-Analytic-Plugin"
+
+#: bunseki-analytic.php:300
+msgid "Click the button below to opt-out of all statistical tracking on this website."
+msgstr "Klicke auf den Button unten, um dem statistischen Tracking auf dieser Website zu widersprechen."
+
+#: bunseki-analytic.php:301
+msgid "Tracking disabled successfully."
+msgstr "Tracking erfolgreich deaktiviert."
+
+#: bunseki-analytic.php:302
+msgid "Disable Tracking"
+msgstr "Tracking deaktivieren"
+
+#: inc/admin.php:25
+msgid "Request failed"
+msgstr "Anfrage fehlgeschlagen"
+
+#: inc/admin.php:26
+msgid "route not found"
+msgstr "Route nicht gefunden"
+
+#: inc/admin.php:27
+msgid "Please enter a path!"
+msgstr "Bitte gib einen Pfad an!"
+
+#: inc/admin.php:28
+msgid "Reading file and processing first lines..."
+msgstr "Lese Datei und verarbeite erste Zeilen..."
+
+#. translators: %d: number of log lines
+#: inc/admin.php:30
+#, php-format
+msgid "%d lines parsed and imported..."
+msgstr "%d Zeilen gelesen und importiert..."
+
+#. translators: %d: number of log lines
+#: inc/admin.php:32
+#, php-format
+msgid "Import complete! (%d lines)"
+msgstr "Import abgeschlossen! (%d Zeilen)"
+
+#. translators: %d: number of log lines
+#: inc/admin.php:33
+msgid "Unknown error"
+msgstr "Unbekannter Fehler"
+
+#: inc/admin.php:34
+msgid "Error: "
+msgstr "Fehler: "
+
+#: inc/admin.php:35
+msgid "Response could not be read (JSON). Check PHP error log / browser console."
+msgstr "Antwort konnte nicht gelesen werden (JSON). Prüfe PHP-Fehlerlog / Browser-Konsole."
+
+#: inc/admin.php:46 inc/admin.php:46 inc/admin.php:986
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: inc/admin.php:47 inc/admin.php:47 inc/admin.php:443 inc/admin.php:987
+msgid "Log Importer"
+msgstr "Log Importer"
+
+#: inc/admin.php:86 inc/admin.php:305 inc/admin.php:322 inc/admin.php:1036
+msgid "Access denied."
+msgstr "Zugriff verweigert."
+
+#: inc/admin.php:286
+msgid "Compared to the period before"
+msgstr "Im Vergleich zum Zeitraum davor"
+
+#: inc/admin.php:422
+msgid "Last 30 Days"
+msgstr "Letzte 30 Tage"
+
+#: inc/admin.php:423
+msgid "Last 60 Days"
+msgstr "Letzte 60 Tage"
+
+#: inc/admin.php:424
+msgid "Last 90 Days"
+msgstr "Letzte 90 Tage"
+
+#: inc/admin.php:425
+msgid "Last 120 Days"
+msgstr "Letzte 120 Tage"
+
+#: inc/admin.php:426
+msgid "All Time"
+msgstr "Komplett"
+
+#: inc/admin.php:429
+msgid "Refresh"
+msgstr "Refresh"
+
+#: inc/admin.php:430
+msgid "Export CSV"
+msgstr "CSV Exportieren"
+
+#: inc/admin.php:431
+msgid "Live"
+msgstr "Live"
+
+#: inc/admin.php:437
+msgid "Overview"
+msgstr "🏠 Übersicht"
+
+#: inc/admin.php:438
+msgid "Content & Engagement"
+msgstr "🎬 Content & Engagement"
+
+#: inc/admin.php:439
+msgid "Categories & Tags"
+msgstr "Kategorien & Schlagwörter"
+
+#: inc/admin.php:440
+msgid "Marketing & UTM"
+msgstr "Marketing & UTM"
+
+#: inc/admin.php:441
+msgid "Acquisition & Tech"
+msgstr "📡 Akquise & Technik"
+
+#: inc/admin.php:442
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: inc/admin.php:448
+msgid "Tracking Health"
+msgstr "Tracking-Status"
+
+#: inc/admin.php:451
+msgid "Live tracking active"
+msgstr "Live-Tracking aktiv"
+
+#: inc/admin.php:451
+msgid "No live hits in the last 3 hours - check the endpoint, caching and firewall rules"
+msgstr "Keine Live-Hits in den letzten 3 Stunden – Endpoint, Caching und Firewall-Regeln prüfen"
+
+#. translators: %s: time difference
+#: inc/admin.php:453
+#, php-format
+msgid "Last live hit: %s ago"
+msgstr "Letzter Live-Hit: vor %s"
+
+#. translators: %s: time difference
+#: inc/admin.php:453
+msgid "Last live hit: none in the last 24 h"
+msgstr "Letzter Live-Hit: keiner in den letzten 24 h"
+
+#: inc/admin.php:454
+msgid "live views (24 h)"
+msgstr "Live-Aufrufe (24 h)"
+
+#. translators: %s: time difference
+#: inc/admin.php:455
+#, php-format
+msgid "Last bot hit: %s ago"
+msgstr "Letzter Bot-Hit: vor %s"
+
+#. translators: %s: time difference
+#: inc/admin.php:455
+msgid "No bot hits yet"
+msgstr "Noch keine Bot-Hits"
+
+#: inc/admin.php:459
+msgid "Test endpoint"
+msgstr "Endpoint testen"
+
+#. translators: %s: Time range
+#: inc/admin.php:474
+#, php-format
+msgid "Visitors (%s)"
+msgstr "Besucher (%s)"
+
+#: inc/admin.php:479
+msgid "Avg. Time on Page"
+msgstr "Ø Verweildauer"
+
+#: inc/admin.php:481
+msgid "Active time in tab"
+msgstr "Aktive Zeit im Tab"
+
+#: inc/admin.php:484
+msgid "Bounce Rate"
+msgstr "Absprungrate"
+
+#: inc/admin.php:486
+msgid "Visits with only one page (last 7 days)"
+msgstr "Besuche mit nur einer Seite (letzte 7 Tage)"
+
+#: inc/admin.php:489
+msgid "Bot Hits"
+msgstr "Bot Hits"
+
+#: inc/admin.php:491
+msgid "Scanner & AI"
+msgstr "Scanner & AI"
+
+#. translators: %s: Time range
+#: inc/admin.php:504
+#, php-format
+msgid "Traffic Stream (%s)"
+msgstr "Traffic-Verlauf (%s)"
+
+#. translators: %s: Time range
+#: inc/admin.php:506
+msgid "Human Visitors"
+msgstr "Menschliche Besucher"
+
+#: inc/admin.php:507
+msgid "Bots & Crawlers"
+msgstr "Bots & Crawler"
+
+#: inc/admin.php:508
+msgid "Note"
+msgstr "Notiz"
+
+#: inc/admin.php:532
+msgid "Notes"
+msgstr "Notizen"
+
+#: inc/admin.php:533
+msgid "Mark events like a server move or a big import, so spikes and dips can be explained later. Notes appear as markers in the chart."
+msgstr "Halte Ereignisse wie einen Server-Umzug oder einen großen Import fest, damit sich Ausschläge später erklären lassen. Notizen erscheinen als Markierung im Diagramm."
+
+#: inc/admin.php:538
+msgid "e.g. Server move"
+msgstr "z. B. Server-Umzug"
+
+#: inc/admin.php:539
+msgid "Add note"
+msgstr "Notiz hinzufügen"
+
+#: inc/admin.php:547
+msgid "Delete"
+msgstr "Löschen"
+
+#: inc/admin.php:560
+msgid "Live Right Now"
+msgstr "Jetzt gerade Live"
+
+#: inc/admin.php:573
+msgid "Top Content (by Clicks)"
+msgstr "Top Content (Nach Klicks)"
+
+#: inc/admin.php:588
+msgid "Highest Time on Page (Top 5)"
+msgstr "Höchste Verweildauer (Top 5)"
+
+#: inc/admin.php:590 inc/admin.php:638 inc/admin.php:648
+msgid "Not enough data yet..."
+msgstr "Noch nicht genug Daten..."
+
+#: inc/admin.php:605
+msgid "Top Search Terms"
+msgstr "Top Suchbegriffe"
+
+#: inc/admin.php:607
+msgid "No search data..."
+msgstr "Keine Suchdaten..."
+
+#: inc/admin.php:612
+msgid "Hits"
+msgstr "Treffer"
+
+#: inc/admin.php:622
+msgid "Lost Chances (0 Hits)"
+msgstr "Verlorene Chancen (0 Treffer)"
+
+#: inc/admin.php:635
+msgid "Entry Pages"
+msgstr "Einstiegsseiten"
+
+#: inc/admin.php:636
+msgid "First page of a visit (one visitor on one day, last 7 days)."
+msgstr "Erste Seite eines Besuchs (ein Besucher an einem Tag, letzte 7 Tage)."
+
+#: inc/admin.php:645
+msgid "Exit Pages"
+msgstr "Ausstiegsseiten"
+
+#: inc/admin.php:646
+msgid "Last page of a visit."
+msgstr "Letzte Seite eines Besuchs."
+
+#: inc/admin.php:657
+msgid "404 Errors of Visitors"
+msgstr "404-Fehler von Besuchern"
+
+#: inc/admin.php:658
+msgid "Pages that real visitors could not find. \"Internal\" counts visits that came from a link on your own site – those links are broken."
+msgstr "Seiten, die echte Besucher nicht gefunden haben. „Intern“ zählt Aufrufe über einen Link auf deiner eigenen Seite – diese Links sind kaputt."
+
+#: inc/admin.php:661
+msgid "URL"
+msgstr "URL"
+
+#: inc/admin.php:662
+msgid "Internal"
+msgstr "Intern"
+
+#: inc/admin.php:663
+msgid "Total"
+msgstr "Gesamt"
+
+#: inc/admin.php:665
+msgid "No 404 errors of visitors. 🎉"
+msgstr "Keine 404-Fehler von Besuchern. 🎉"
+
+#: inc/admin.php:681
+msgid "Live-tracked views of posts, summed per category and tag (completed days of the selected range). A post with several categories counts for each of them."
+msgstr "Live erfasste Aufrufe von Beiträgen, summiert pro Kategorie und Schlagwort (abgeschlossene Tage des gewählten Zeitraums). Ein Beitrag mit mehreren Kategorien zählt für jede davon."
+
+#: inc/admin.php:683
+msgid "Categories"
+msgstr "Kategorien"
+
+#: inc/admin.php:683
+msgid "Tags"
+msgstr "Schlagwörter"
+
+#: inc/admin.php:690 inc/admin.php:939
+msgid "Name"
+msgstr "Name"
+
+#: inc/admin.php:691
+msgid "Posts"
+msgstr "Beiträge"
+
+#: inc/admin.php:694
+msgid "No data yet – views are assigned to posts from version 1.4.0 on and summed up once a day."
+msgstr "Noch keine Daten – Aufrufe werden ab Version 1.4.0 Beiträgen zugeordnet und einmal am Tag zusammengefasst."
+
+#: inc/admin.php:714 inc/admin.php:933
+msgid "Goals"
+msgstr "Ziele"
+
+#: inc/admin.php:716
+msgid "No goals defined yet. Add them in the Settings tab (e.g. a \"Thank you\" page or the event \"Outbound Link\")."
+msgstr "Noch keine Ziele festgelegt. Lege sie im Tab „Einstellungen“ an (z. B. eine Danke-Seite oder das Event „Outbound Link“)."
+
+#: inc/admin.php:720
+msgid "Goal"
+msgstr "Ziel"
+
+#: inc/admin.php:721
+msgid "Reached"
+msgstr "Erreicht"
+
+#: inc/admin.php:723
+msgid "Conversion Rate"
+msgstr "Conversion-Rate"
+
+#: inc/admin.php:727 inc/admin.php:952
+msgid "Page"
+msgstr "Seite"
+
+#: inc/admin.php:727 inc/admin.php:953
+msgid "Event"
+msgstr "Event"
+
+#: inc/admin.php:737
+msgid "Campaigns & Marketing (UTM Source)"
+msgstr "Kampagnen & Marketing (UTM Source)"
+
+#: inc/admin.php:740
+msgid "Campaign / Source"
+msgstr "Kampagne / Quelle"
+
+#: inc/admin.php:744
+msgid "No UTM campaigns tracked yet. Add ?utm_source=newsletter to your links!"
+msgstr "Noch keine UTM-Kampagnen erfasst. Hänge ?utm_source=newsletter an deine Links an!"
+
+#: inc/admin.php:756
+msgid "Custom Events & Downloads"
+msgstr "Individuelle Events & Downloads"
+
+#: inc/admin.php:759
+msgid "Event Type"
+msgstr "Ereignistyp"
+
+#: inc/admin.php:760
+msgid "Target / Value"
+msgstr "Ziel / Wert"
+
+#: inc/admin.php:761
+msgid "Triggered"
+msgstr "Ausgelöst"
+
+#: inc/admin.php:763
+msgid "No events tracked yet. Clicks on external links and downloads (.pdf, .zip) will appear here automatically!"
+msgstr "Noch keine Events erfasst. Klicks auf externe Links und Downloads (.pdf, .zip) erscheinen hier vollautomatisch!"
+
+#: inc/admin.php:777
+msgid "Core Web Vitals (75th percentile, last 7 days)"
+msgstr "Core Web Vitals (75. Perzentil, letzte 7 Tage)"
+
+#: inc/admin.php:778
+msgid "Measured in the browsers of your visitors (Chromium-based browsers report all three values). Green = good, orange = needs improvement, red = poor."
+msgstr "Gemessen in den Browsern deiner Besucher (Chromium-basierte Browser liefern alle drei Werte). Grün = gut, Orange = verbesserungswürdig, Rot = schlecht."
+
+#. translators: %s: number of measurements
+#: inc/admin.php:793
+#, php-format
+msgid "%s measurements"
+msgstr "%s Messungen"
+
+#: inc/admin.php:801
+msgid "Traffic Sources"
+msgstr "Traffic-Quellen"
+
+#: inc/admin.php:816
+msgid "Top Bots"
+msgstr "Top Bots"
+
+#: inc/admin.php:833
+msgid "Top Languages"
+msgstr "Top Sprachen"
+
+#: inc/admin.php:833
+msgid "Devices"
+msgstr "Devices"
+
+#: inc/admin.php:843
+msgid "Bot 404"
+msgstr "Bot 404"
+
+#: inc/admin.php:862
+msgid "Security & Firewall"
+msgstr "Sicherheit & Firewall"
+
+#: inc/admin.php:867
+msgid "Block AI-Scrapers & Bad Bots"
+msgstr "KI-Scraper & Bad Bots blockieren"
+
+#: inc/admin.php:869
+msgid "When activated, Bunseki acts as a firewall. It instantly returns a 403 Forbidden status to known AI training bots (like GPTBot, ClaudeBot, ByteSpider) and aggressive generic scrapers. This protects your content and saves massive server bandwidth. Good bots (Google, Bing) are still allowed."
+msgstr "Wenn aktiviert, agiert Bunseki als Firewall. Es blockiert sofort bekannte KI-Trainings-Bots (wie GPTBot, ClaudeBot, ByteSpider) sowie aggressive generische Scraper mit einem 403 Forbidden Status. Das schützt deine Inhalte und spart massiv Server-Ressourcen. Gute Bots (Google, Bing) sind weiterhin erlaubt."
+
+#: inc/admin.php:871
+msgid "Also block (one user agent fragment per line):"
+msgstr "Zusätzlich sperren (ein User-Agent-Teil pro Zeile):"
+
+#: inc/admin.php:874
+msgid "Never block (one user agent fragment per line), e.g. your uptime monitor:"
+msgstr "Nie sperren (ein User-Agent-Teil pro Zeile), z. B. dein Uptime-Monitor:"
+
+#: inc/admin.php:876
+msgid "Matching ignores upper and lower case. The lists only apply while the firewall is on."
+msgstr "Groß- und Kleinschreibung spielt keine Rolle. Die Listen gelten nur, solange die Firewall eingeschaltet ist."
+
+#: inc/admin.php:880
+msgid "Data Retention"
+msgstr "Aufbewahrung"
+
+#: inc/admin.php:881
+msgid "Keep detailed raw data for:"
+msgstr "Detaillierte Rohdaten aufbewahren:"
+
+#: inc/admin.php:887
+msgid "Forever"
+msgstr "Unbegrenzt"
+
+#: inc/admin.php:894
+msgid "Older page views, events and bot hits are deleted once a day. Daily totals (visitors, views, chart, categories) are kept, so long-term statistics stay available."
+msgstr "Ältere Seitenaufrufe, Events und Bot-Hits werden einmal am Tag gelöscht. Die Tageswerte (Besucher, Aufrufe, Diagramm, Kategorien) bleiben erhalten, damit die Langzeitstatistik verfügbar bleibt."
+
+#: inc/admin.php:901
+msgid "Delete all statistics when the plugin is deleted"
+msgstr "Alle Statistiken löschen, wenn das Plugin gelöscht wird"
+
+#: inc/admin.php:903
+msgid "Off by default: deactivating or deleting Bunseki keeps your data. Turn this on only if you want the tables and settings removed together with the plugin."
+msgstr "Standardmäßig aus: Beim Deaktivieren oder Löschen von Bunseki bleiben deine Daten erhalten. Schalte das nur ein, wenn Tabellen und Einstellungen zusammen mit dem Plugin entfernt werden sollen."
+
+#: inc/admin.php:909
+msgid "Weekly E-Mail Report"
+msgstr "Wöchentlicher E-Mail-Bericht"
+
+#: inc/admin.php:913
+msgid "Send a weekly report"
+msgstr "Wöchentlichen Bericht senden"
+
+#: inc/admin.php:915
+msgid "Recipients (comma separated):"
+msgstr "Empfänger (durch Komma getrennt):"
+
+#: inc/admin.php:917
+msgid "Empty = the administration e-mail address. The report contains visitors and views of the last 7 days compared to the week before, plus the top 5 pages."
+msgstr "Leer = die E-Mail-Adresse der Administration. Der Bericht enthält Besucher und Aufrufe der letzten 7 Tage im Vergleich zur Woche davor sowie die Top-5-Seiten."
+
+#: inc/admin.php:921
+msgid "GDPR / DSGVO Opt-Out"
+msgstr "DSGVO / GDPR Opt-Out"
+
+#: inc/admin.php:922
+msgid "Bunseki is highly privacy-focused. However, to provide a legally compliant privacy policy, you can allow users to opt-out of tracking entirely."
+msgstr "Bunseki ist extrem datenschutzfreundlich. Um jedoch eine 100% rechtssichere Datenschutzerklärung anzubieten, kannst du Nutzern die Möglichkeit geben, dem Tracking komplett zu widersprechen."
+
+#: inc/admin.php:923
+msgid "Simply copy this shortcode and paste it anywhere on your Privacy Policy page:"
+msgstr "Kopiere einfach diesen Shortcode und füge ihn auf deiner Datenschutz-Seite ein:"
+
+#: inc/admin.php:925
+msgid "A suggested text for your privacy policy is available under Settings → Privacy → Policy Guide."
+msgstr "Einen Textvorschlag für deine Datenschutzerklärung findest du unter Einstellungen → Datenschutz → Leitfaden."
+
+#: inc/admin.php:929 inc/admin.php:1017
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+#: inc/admin.php:934
+msgid "A goal is reached when a visitor opens a page or triggers an event. Page: a path like /thank-you (end it with * to include all pages below it). Event: the event name, optionally with a value after a colon; end the value with * to match only its beginning, e.g. \"Outbound Link: https://example.com*\"."
+msgstr "Ein Ziel ist erreicht, wenn ein Besucher eine Seite öffnet oder ein Event auslöst. Seite: ein Pfad wie /danke (mit * am Ende zählen alle Seiten darunter mit). Event: der Event-Name, optional mit einem Wert nach einem Doppelpunkt; mit * am Ende wird nur der Anfang des Werts verglichen, z. B. „Outbound Link: https://example.com*“."
+
+#: inc/admin.php:940
+msgid "Type"
+msgstr "Typ"
+
+#: inc/admin.php:941
+msgid "Page path or event"
+msgstr "Seitenpfad oder Event"
+
+#: inc/admin.php:960
+msgid "Save Goals"
+msgstr "Ziele speichern"
+
+#: inc/admin.php:965
+msgid "For Developers"
+msgstr "Für Entwickler"
+
+#: inc/admin.php:966
+msgid "Other plugins and themes can record events from PHP (for example redirects or live searches):"
+msgstr "Andere Plugins und Themes können Events aus PHP erfassen (zum Beispiel Weiterleitungen oder Live-Suchen):"
+
+#: inc/admin.php:968
+msgid "In JavaScript:"
+msgstr "In JavaScript:"
+
+#: inc/admin.php:970
+msgid "WP-CLI (as the PHP-FPM user of the site):"
+msgstr "WP-CLI (als PHP-FPM-User der Seite):"
+
+#: inc/admin.php:994
+msgid "Import an access log"
+msgstr "Access-Log importieren"
+
+#: inc/admin.php:995
+msgid "Imports Apache or Nginx access logs (combined format) into the Bunseki tables. The file is read in chunks, so large logs do not run into PHP time or memory limits. Days that already have live-tracked data only get bot hits, so pageviews are not counted twice."
+msgstr "Importiert Apache- oder Nginx-Access-Logs (combined-Format) in die Bunseki-Tabellen. Die Datei wird in Abschnitten gelesen, damit große Logs nicht an PHP-Zeit- oder Speichergrenzen stoßen. Tage mit Live-Tracking-Daten bekommen nur die Bot-Hits, damit Aufrufe nicht doppelt gezählt werden."
+
+#: inc/admin.php:996
+msgid "Absolute server path to the .log file:"
+msgstr "Absoluter Server-Pfad zur .log Datei:"
+
+#: inc/admin.php:999
+msgid "Example: "
+msgstr "Beispiel: "
+
+#: inc/admin.php:1001
+msgid "Read & Process Log"
+msgstr "Log einlesen & verarbeiten"
+
+#: inc/admin.php:1004
+msgid "Start..."
+msgstr "Start..."
+
+#: inc/admin.php:1012
+msgid "Automatic Background Import (Cron)"
+msgstr "Automatischer Hintergrund-Import (Cron)"
+
+#: inc/admin.php:1015
+msgid "Enter a path here so Bunseki automatically imports new logs every 12 hours."
+msgstr "Hinterlege hier einen Pfad, damit Bunseki neue Logs automatisch alle 12 Stunden einliest."
+
+#: inc/admin.php:1021
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: inc/admin.php:1022
+msgid "For very large or compressed logs (.gz), run the import on the server as the PHP-FPM user of the site:"
+msgstr "Für sehr große oder komprimierte Logs (.gz) den Import auf dem Server als PHP-FPM-User der Seite ausführen:"
+
+#: inc/admin.php:1048
+msgid "Invalid file path."
+msgstr "Ungültiger Dateipfad."
+
+#: inc/admin.php:1054
+msgid "File not found or server permissions (open_basedir) block reading."
+msgstr "Datei nicht gefunden oder Serverrechte (open_basedir) blockieren das Lesen."
+
+#: inc/admin.php:1057
+msgid "Compressed .gz logs can only be imported via WP-CLI: wp bunseki parse_log <file>"
+msgstr "Komprimierte .gz-Logs können nur über WP-CLI importiert werden: wp bunseki parse_log <Datei>"
+
+#: inc/admin.php:1062
+msgid "Could not open file."
+msgstr "Konnte Datei nicht öffnen."
+
+#: inc/admin.php:1081 inc/cli.php:86
+msgid "DATABASE ERROR: "
+msgstr "DATENBANKFEHLER: "
+
+#: inc/cli.php:39
+msgid "No file specified."
+msgstr "Keine Datei angegeben."
+
+#. translators: %s: file path
+#: inc/cli.php:46
+#, php-format
+msgid "Skipping: File not found -> %s"
+msgstr "Übersprungen: Datei nicht gefunden -> %s"
+
+#. translators: %s: file path
+#: inc/cli.php:61
+#, php-format
+msgid "Could not open file: %s"
+msgstr "Datei konnte nicht geöffnet werden: %s"
+
+#. translators: 1: file path, 2: byte offset
+#: inc/cli.php:67
+#, php-format
+msgid "Starting import of: %1$s (Offset: %2$s)"
+msgstr "Starte Import von: %1$s (Offset: %2$s)"
+
+#. translators: 1: lines read, 2: lines parsed
+#: inc/cli.php:80
+#, php-format
+msgid "%1$d read | %2$d imported..."
+msgstr "%1$d gelesen | %2$d importiert..."
+
+#. translators: 1: file path, 2: lines read, 3: lines parsed
+#: inc/cli.php:101
+#, php-format
+msgid "  -> %1$s: %2$d read, %3$d imported."
+msgstr "  -> %1$s: %2$d gelesen, %3$d importiert."
+
+#: inc/cli.php:107
+msgid "✅ All provided files successfully processed! Cache cleared."
+msgstr "✅ Alle Dateien erfolgreich verarbeitet! Cache geleert."
+
+#: inc/cli.php:121
+msgid "Delete ALL Bunseki statistics?"
+msgstr "ALLE Bunseki-Statistiken löschen?"
+
+#: inc/cli.php:139
+msgid "✅ Bunseki database & cache completely cleared! System ready for fresh import."
+msgstr "✅ Bunseki-Datenbank und Cache vollständig geleert! Bereit für einen neuen Import."
+
+#: inc/features.php:20
+msgid "This website uses Bunseki Analytic to count visits. The statistics are stored only in the database of this website; no data is sent to third parties."
+msgstr "Diese Website nutzt Bunseki Analytic, um Besuche zu zählen. Die Statistik wird ausschließlich in der Datenbank dieser Website gespeichert; es werden keine Daten an Dritte übermittelt."
+
+#: inc/features.php:21
+msgid "For each page view the following is stored: the address of the page, the referring website, campaign parameters (utm_source), device type, operating system, browser, browser language, screen width, loading times and the time spent on the page."
+msgstr "Pro Seitenaufruf werden gespeichert: die Adresse der Seite, die verweisende Website, Kampagnen-Parameter (utm_source), Gerätetyp, Betriebssystem, Browser, Browsersprache, Bildschirmbreite, Ladezeiten und die Verweildauer."
+
+#: inc/features.php:22
+msgid "Your IP address is not stored. To count visitors, a daily changing code is calculated from the IP address, the browser identifier and the date. It cannot be used to recognize you on another day. For abuse protection the server keeps short-lived temporary files for a few minutes."
+msgstr "Deine IP-Adresse wird nicht gespeichert. Um Besucher zu zählen, wird aus IP-Adresse, Browserkennung und Datum ein täglich wechselnder Code berechnet. An einem anderen Tag kann man dich daran nicht wiedererkennen. Zum Schutz vor Missbrauch hält der Server für wenige Minuten kurzlebige temporäre Dateien vor."
+
+#: inc/features.php:23
+msgid "Bunseki sets no cookie of its own for tracking. If your browser sends \"Do Not Track\", nothing is recorded. You can also turn off the statistics with the opt-out button on this page; it sets the cookie \"bunseki_dnt\" for one year."
+msgstr "Bunseki setzt für die Statistik kein eigenes Cookie. Sendet dein Browser „Do Not Track“, wird nichts erfasst. Du kannst die Statistik außerdem mit dem Opt-out-Button auf dieser Seite abschalten; er setzt das Cookie „bunseki_dnt“ für ein Jahr."
+
+#: inc/features.php:59
+msgid "Views (30 days)"
+msgstr "Aufrufe (30 Tage)"
+
+#: inc/features.php:86
+msgid "Bunseki: last 30 days"
+msgstr "Bunseki: letzte 30 Tage"
+
+#: inc/features.php:122
+msgid "Live-tracked views of this post (log imports are not assigned to posts)."
+msgstr "Live erfasste Aufrufe dieses Beitrags (Log-Importe werden keinem Beitrag zugeordnet)."
+
+#: inc/install.php:120
+msgid "Invalid log path."
+msgstr "Ungültiger Log-Pfad."
+
+#: inc/install.php:410
+msgid "The statistics table is too large to be changed during a page view. Please run this command once on the server (as the PHP-FPM user of the site). Until then, post views and Core Web Vitals are not recorded; everything else keeps working."
+msgstr "Die Statistik-Tabelle ist zu groß, um sie während eines Seitenaufrufs zu ändern. Bitte führe diesen Befehl einmal auf dem Server aus (als PHP-FPM-User der Seite). Bis dahin werden Beitragsaufrufe und Core Web Vitals nicht erfasst; alles andere läuft normal weiter."
+
+#. translators: %s: number of days
+#: inc/admin.php:468
+#, php-format
+msgid "Daily summaries are being built in the background (%s day left). Until then the figures are read from the raw data."
+msgid_plural "Daily summaries are being built in the background (%s days left). Until then the figures are read from the raw data."
+msgstr[0] "Die Tageswerte werden im Hintergrund aufgebaut (noch %s Tag). Bis dahin werden die Zahlen aus den Rohdaten gelesen."
+msgstr[1] "Die Tageswerte werden im Hintergrund aufgebaut (noch %s Tage). Bis dahin werden die Zahlen aus den Rohdaten gelesen."
+
+#. translators: %d: number of years
+#: inc/admin.php:889
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d Jahr"
+msgstr[1] "%d Jahre"

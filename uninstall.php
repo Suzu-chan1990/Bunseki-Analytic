@@ -18,7 +18,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 function bunseki_uninstall_site(): void {
     global $wpdb;
 
-    foreach ( [ 'bunseki_daily_cleanup_event', 'bunseki_weekly_email_event', 'bunseki_auto_import_event' ] as $hook ) {
+    foreach ( [ 'bunseki_daily_cleanup_event', 'bunseki_weekly_email_event', 'bunseki_auto_import_event', 'bunseki_rollup_backfill_event' ] as $hook ) {
         wp_clear_scheduled_hook( $hook );
     }
 
@@ -26,9 +26,9 @@ function bunseki_uninstall_site(): void {
         return;
     }
 
-    foreach ( [ 'bunseki_log', 'bunseki_events', 'bunseki_bots' ] as $t ) {
+    foreach ( [ 'bunseki_log', 'bunseki_events', 'bunseki_bots', 'bunseki_daily', 'bunseki_post_daily' ] as $t ) {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-        $wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$t}`" );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . $t ) );
     }
 
     // Options, import offsets and transients (dashboard cache, health)

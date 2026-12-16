@@ -1,6 +1,6 @@
 <p align="center"><img src="./assets/banner-772x250.png" width="772" alt="Bunseki Analytic"></p>
 
-![WordPress](https://img.shields.io/badge/WordPress-7.1%2B-blue)
+![WordPress](https://img.shields.io/badge/WordPress-7.2%2B-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.4%2B-purple)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green)
 
@@ -10,7 +10,7 @@ Visitor statistics for WordPress that run entirely on your own server. A small s
 
 It also counts bots separately, can block AI scrapers and scripted clients, and can import existing Nginx or Apache access logs.
 
-Current version: `1.3.0` – see the changelog in [readme.txt](readme.txt).
+Current version: `1.4.1` – see the changelog in [readme.txt](readme.txt).
 
 ---
 
@@ -50,7 +50,7 @@ Taken on an empty demo site with sample data.
 
 ## Requirements
 
-* WordPress 7.1 or newer
+* WordPress 7.2 or newer
 * PHP 8.4 or newer
 * MySQL or MariaDB
 
@@ -85,14 +85,17 @@ Per page view (`wp_bunseki_log`):
 * device class, operating system, browser, 2-letter browser language, viewport width
 * load time, time to first byte, active time on the page
 * site search term (`?s=`) and whether the search had results
+* ID of the post (single posts and pages), Core Web Vitals (LCP, CLS, INP)
 
 Per custom event (`wp_bunseki_events`): event name, value (e.g. link target), page and daily hash.
 
 Per bot (`wp_bunseki_bots`): one row per day, bot name, path and status code with a hit counter.
 
+Daily summaries (`wp_bunseki_daily`, `wp_bunseki_post_daily`): one row per day (views, visitors, bot hits, time on page) and one per day and post. They are built once a day for completed days; totals, the chart, the comparison and the category statistics read from them.
+
 The IP address itself is not stored in the database. For the rate limit and the 30-second duplicate check, short-lived files named after an MD5 of IP and user agent are written to the PHP temp folder and removed regularly.
 
-Rows older than 10 years are deleted by a daily WP-Cron job.
+Raw rows are kept for 10 years by default; **Settings → Data Retention** offers 1, 2, 5 or 10 years or forever. The daily summaries are always kept.
 
 ### Opt-out
 
@@ -119,6 +122,18 @@ bunseki.track( 'Newsletter Signup', 'footer form' );
 
 Links with `?utm_source=...` are grouped under **Marketing & UTM**.
 
+Events from PHP (other plugins, e.g. shortlink redirects or a live search):
+
+```php
+do_action( 'bunseki_track_event', 'Shortlink', '/go/abc' );
+```
+
+They follow the same rules as the tracker: no logged-in users, no bots, Do Not Track and the opt-out cookie are respected.
+
+### Goals
+
+**Settings → Goals**: up to 10 pages (`/thank-you`, `/shop/*`) or events (`Outbound Link: https://example.com*`). **Marketing & UTM** shows how often each goal was reached, by how many visitors, and the conversion rate.
+
 ---
 
 ## Bot blocker
@@ -130,7 +145,7 @@ Links with `?utm_source=...` are grouped under **Marketing & UTM**.
 
 Search engines (Google, Bing, Yandex, Baidu, DuckDuckGo), SEO tools and link preview fetchers (Facebook, X, Discord, Telegram, WhatsApp, Pinterest) are not blocked. Blocked requests still appear in the bot statistics.
 
-Note: monitoring or uptime services that use `curl` or Python as user agent are blocked as well. Requests from the admin area and WP-CLI are never blocked.
+Own lists in the settings: **Also block** adds user agent fragments, **Never block** exempts them (e.g. an uptime monitor that uses `curl`). Requests from the admin area and WP-CLI are never blocked.
 
 ---
 
@@ -150,6 +165,9 @@ WP-CLI (also for `.gz` files). Run it as the PHP-FPM user of the site:
 wp bunseki parse_log /var/log/nginx/access.log
 wp bunseki parse_log /var/log/nginx/access.log.2.gz --force
 wp bunseki reset            # deletes all statistics (asks first, --yes skips the question)
+wp bunseki report --days=7  # totals with comparison, top pages, sources (--format=json|csv)
+wp bunseki rollup           # builds all missing daily summaries at once (--from=YYYY-MM-DD rebuilds)
+wp bunseki migrate          # pending database changes on large tables (see below)
 ```
 
 ---
@@ -157,18 +175,32 @@ wp bunseki reset            # deletes all statistics (asks first, --yes skips th
 ## Other features
 
 * **Time ranges:** 30, 60, 90, 120 days or all data. Dashboard figures are cached for 15 minutes; **Refresh** recalculates them.
+* **Comparison** with the period before (visitors, views, time on page).
+* **Bounce rate, entry and exit pages** (a visit is one visitor on one day, last 7 days).
+* **Categories & Tags** tab with views per category and tag.
+* **404 errors of visitors**, including how many came from your own links.
+* **Core Web Vitals:** 75th percentile of LCP, INP and CLS (last 7 days).
+* **Notes** in the chart.
+* **Posts list column** "Views (30 days)" and a 30-day box in the editor.
 * **CSV export** of the selected range (UTF-8 with BOM for Excel; cell content that starts like a formula is neutralized).
 * **Dashboard widget** with visitors and views of the last 7 days.
-* **Weekly e-mail** with the same figures to the site's admin address (WP-Cron).
+* **Weekly e-mail** (off by default for new installations): visitors and views compared to the week before plus the top 5 pages, to the admin address or own recipients.
+* **Privacy policy text** suggested under **Settings → Privacy**.
 * **Dark mode** of the Bunseki pages follows the system setting.
 * **Uninstall:** by default the statistics are kept when the plugin is deleted. **Settings → Delete all statistics when the plugin is deleted** removes the tables and options as well.
 * Day boundaries follow the time zone set under **Settings → General**.
 
 ---
 
+## Large sites
+
+Database changes never run on front-end or REST requests – only in the admin, WP-Cron or WP-CLI, one request at a time. New columns of the statistics table are only added during a page view if the database can do it instantly (MariaDB 10.3+, MySQL 8.0+). Otherwise an admin notice asks for `wp bunseki migrate` (run it as the PHP-FPM user of the site).
+
+---
+
 ## Updates
 
-Bunseki checks this GitHub repository for new releases (bundled [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker)) and shows them under **Plugins** like any other update. The check uses the public GitHub API; nothing else is sent.
+This GitHub version checks this repository for new releases (bundled [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker)) and shows them under **Plugins** like any other update. The check uses the public GitHub API; nothing else is sent. The WordPress.org version does not contain the updater; it gets its updates from WordPress.org.
 
 ---
 

@@ -30,6 +30,9 @@ class Bunseki_Log_Parser {
 
     private string $site_host;
 
+    /** @var array<string, true> Local dates that received rows (for rebuilding daily summaries). */
+    private array $touched = [];
+
     /** Lines that matched the log format. */
     public int $parsed = 0;
 
@@ -82,6 +85,7 @@ class Bunseki_Log_Parser {
 
         $bot = Bunseki_Helper::detect_bot( $ua );
         if ( $bot ) {
+            $this->touched[ $local_date ] = true;
             $key = $local_date . '|' . $bot . '|' . $url . '|' . $status;
             if ( ! isset( $this->bots[ $key ] ) ) {
                 $this->bots[ $key ] = [
@@ -102,6 +106,7 @@ class Bunseki_Log_Parser {
             return true;
         }
 
+        $this->touched[ $local_date ] = true;
         [ $referrer, $ref_domain ] = Bunseki_Helper::classify_referrer( $ref, $this->site_host );
         $ua_info = Bunseki_Helper::parse_ua( $ua );
 
@@ -118,6 +123,15 @@ class Bunseki_Log_Parser {
         ];
 
         return true;
+    }
+
+    /**
+     * Local dates that received rows since the parser was created.
+     *
+     * @return string[]
+     */
+    public function touched_dates(): array {
+        return array_keys( $this->touched );
     }
 
     /**
@@ -143,14 +157,17 @@ class Bunseki_Log_Parser {
                     array_push( $args, $r['date'], $r['bot'], $r['url'], $r['hits'], $r['status'], $r['last'] );
                     $this->imported_bots += $r['hits'];
                 }
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-                $sql = $wpdb->prepare(
-                    "INSERT INTO $tbl (date, bot_name, url, hits, status, last_seen) VALUES " . implode( ',', $place ) . '
-                     ON DUPLICATE KEY UPDATE hits = hits + VALUES(hits), last_seen = GREATEST(last_seen, VALUES(last_seen))',
-                    $args
-                );
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-                if ( false === $wpdb->query( $sql ) ) {
+                // Multi-row INSERT: $values only repeats the fixed placeholder group above,
+                // every value goes through $wpdb->prepare().
+                $values = implode( ',', $place );
+                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
+                $ok = $wpdb->query( $wpdb->prepare(
+                    "INSERT INTO %i (date, bot_name, url, hits, status, last_seen) VALUES {$values}
+                     ON DUPLICATE KEY UPDATE hits = hits + VALUES(hits), last_seen = GREATEST(last_seen, VALUES(last_seen))",
+                    array_merge( [ $tbl ], $args )
+                ) );
+                // phpcs:enable
+                if ( false === $ok ) {
                     $this->last_error = (string) $wpdb->last_error;
                 }
             }
@@ -167,13 +184,15 @@ class Bunseki_Log_Parser {
                     $place[] = "(%s, %s, %s, %s, %s, %s, %s, %s, '', %d)";
                     array_push( $args, ...$r );
                 }
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-                $sql = $wpdb->prepare(
-                    "INSERT INTO $tbl (time, url, referrer, ref_domain, hash, device, os, browser, lang, status) VALUES " . implode( ',', $place ),
-                    $args
-                );
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-                $res = $wpdb->query( $sql );
+                // Multi-row INSERT: $values only repeats the fixed placeholder group above,
+                // every value goes through $wpdb->prepare().
+                $values = implode( ',', $place );
+                // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
+                $res = $wpdb->query( $wpdb->prepare(
+                    "INSERT INTO %i (time, url, referrer, ref_domain, hash, device, os, browser, lang, status) VALUES {$values}",
+                    array_merge( [ $tbl ], $args )
+                ) );
+                // phpcs:enable
                 if ( false === $res ) {
                     $this->last_error = (string) $wpdb->last_error;
                 } else {

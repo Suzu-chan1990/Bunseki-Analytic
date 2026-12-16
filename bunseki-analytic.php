@@ -1,31 +1,35 @@
 <?php
 /**
  * Plugin Name: Bunseki Analytic
+ * Plugin URI: https://anime-mitsuketa.tokyo/
  * Description: Self-hosted visitor statistics for WordPress: own tracking endpoint, bot statistics, optional AI bot blocker and access log import.
- * Version: 1.3.0
+ * Version: 1.4.1
  * Author: Saguya
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Requires at least: 7.1
- * Tested up to: 7.2 
+ * Text Domain: bunseki-analytic
+ * Domain Path: /languages
+ * Requires at least: 7.2
  * Requires PHP: 8.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BUNSEKI_VERSION', '1.3.0' );
+define( 'BUNSEKI_VERSION', '1.4.1' );
 define( 'BUNSEKI_FILE', __FILE__ );
 define( 'BUNSEKI_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BUNSEKI_URL', plugin_dir_url( __FILE__ ) );
 
 require_once BUNSEKI_PATH . 'inc/install.php';
 require_once BUNSEKI_PATH . 'inc/common.php';
+require_once BUNSEKI_PATH . 'inc/rollup.php';
 require_once BUNSEKI_PATH . 'inc/log-parser.php';
 require_once BUNSEKI_PATH . 'inc/endpoint.php';
 require_once BUNSEKI_PATH . 'inc/cli.php';
 
 if ( is_admin() ) {
     require_once BUNSEKI_PATH . 'inc/admin.php';
+    require_once BUNSEKI_PATH . 'inc/features.php';
 }
 
 // ========================================================================
@@ -36,13 +40,27 @@ function bunseki_firewall_check() {
     if ( ! get_option( 'bunseki_block_bots', 0 ) ) return;
     if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) return;
 
-    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-    $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? $_SERVER['HTTP_USER_AGENT'] : '';
+    $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
     if ( empty( $ua ) ) return;
 
-    $bot = Bunseki_Helper::detect_bot( $ua );
+    // Allow list (e.g. an uptime monitor that uses curl) always wins.
+    foreach ( bunseki_ua_list( 'bunseki_bot_allow' ) as $frag ) {
+        if ( stripos( $ua, $frag ) !== false ) return;
+    }
 
-    if ( $bot ) {
+    $bot        = Bunseki_Helper::detect_bot( $ua );
+    $is_blocked = false;
+
+    // Own block list from the settings.
+    foreach ( bunseki_ua_list( 'bunseki_bot_block_extra' ) as $frag ) {
+        if ( stripos( $ua, $frag ) !== false ) {
+            $is_blocked = true;
+            $bot        = $bot ?: substr( 'Blocked: ' . $frag, 0, 50 );
+            break;
+        }
+    }
+
+    if ( $bot && ! $is_blocked ) {
         $is_blocked = (
             strpos( $bot, '(AI Data)' )   !== false ||
             strpos( $bot, '(OpenAI)' )    !== false ||
@@ -52,16 +70,16 @@ function bunseki_firewall_check() {
             strpos( $bot, 'Omgili' )      !== false ||
             strpos( $bot, 'Perplexity' )  !== false
         );
+    }
 
-        if ( $is_blocked ) {
-            // Record the blocked bot before exiting so it stays visible in the bot statistics.
-            bunseki_insert_bot_hit( $bot );
-            status_header( 403 );
-            nocache_headers();
-            header( 'Content-Type: text/plain; charset=utf-8' );
-            echo 'Access denied by Bunseki Firewall. Unauthorized AI scrapers are strictly prohibited.';
-            exit;
-        }
+    if ( $is_blocked ) {
+        // Record the blocked bot before exiting so it stays visible in the bot statistics.
+        bunseki_insert_bot_hit( $bot );
+        status_header( 403 );
+        nocache_headers();
+        header( 'Content-Type: text/plain; charset=utf-8' );
+        echo 'Access denied by Bunseki Firewall. Unauthorized AI scrapers are strictly prohibited.';
+        exit;
     }
 }
 
@@ -93,7 +111,8 @@ function bunseki_enqueue_tracker() {
     ] );
 
     wp_localize_script( 'bunseki-core', 'bunseki_config', [
-        'status' => is_404() ? 404 : 200,
+        'status'  => is_404() ? 404 : 200,
+        'post_id' => is_singular() ? (int) get_queried_object_id() : 0,
     ] );
 }
 
@@ -174,23 +193,13 @@ function bunseki_dashboard_widget() {
 }
 
 /**
- * Visitors (sum of daily unique hashes) and pageviews of the last 7 days.
+ * Visitors (sum of daily unique hashes) and pageviews of the last 7 days (including today).
  *
  * @return array{0:int,1:int} [ visitors, views ]
  */
 function bunseki_last_7_days_totals(): array {
-    global $wpdb;
-    $tbl   = $wpdb->prefix . 'bunseki_log';
-    $limit = gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS );
-    $off   = Bunseki_Helper::tz_offset();
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-    $rows = $wpdb->get_results( $wpdb->prepare(
-        "SELECT COUNT(*) AS c, COUNT(DISTINCT hash) AS u FROM $tbl WHERE time > %s GROUP BY DATE(DATE_ADD(time, INTERVAL %d SECOND))",
-        $limit, $off
-    ) );
-    $v = 0; $p = 0;
-    foreach ( (array) $rows as $r ) { $v += (int) $r->u; $p += (int) $r->c; }
-    return [ $v, $p ];
+    $t = bunseki_period_totals( Bunseki_Helper::local_date( time() - 6 * DAY_IN_SECONDS ), Bunseki_Helper::local_date() );
+    return [ $t['visitors'], $t['views'] ];
 }
 
 function bunseki_render_dashboard_widget() {
@@ -209,25 +218,74 @@ function bunseki_render_dashboard_widget() {
 // ========================================================================
 add_action( 'bunseki_weekly_email_event', 'bunseki_send_weekly_report' );
 function bunseki_send_weekly_report() {
-    $to = get_option( 'admin_email' );
-    if ( ! $to ) return;
+    if ( ! (int) get_option( 'bunseki_email_enabled', 0 ) ) return;
 
-    [ $v, $p ] = bunseki_last_7_days_totals();
+    $to = (string) get_option( 'bunseki_email_to', '' );
+    if ( $to === '' ) $to = (string) get_option( 'admin_email' );
+    if ( $to === '' ) return;
 
-    /* translators: %s: number of visitors */
+    // Last 7 complete days and the 7 days before.
+    $end       = Bunseki_Helper::local_date( time() - DAY_IN_SECONDS );
+    $start     = Bunseki_Helper::local_date( time() - 7 * DAY_IN_SECONDS );
+    $prev_end  = Bunseki_Helper::local_date( time() - 8 * DAY_IN_SECONDS );
+    $prev_from = Bunseki_Helper::local_date( time() - 14 * DAY_IN_SECONDS );
+    $cur       = bunseki_period_totals( $start, $end );
+    $prev      = bunseki_period_totals( $prev_from, $prev_end );
+
     $subject = sprintf(
+        /* translators: %s: number of visitors */
         __( '📊 Bunseki: Your Weekly Traffic Report (%s Visitors)', 'bunseki-analytic' ),
-        number_format( (float) $v )
+        number_format_i18n( $cur['visitors'] )
     );
 
-    $message = sprintf(
-        /* translators: 1: number of visitors, 2: number of pageviews */
-        __( "Hello!\n\nHere is your weekly traffic summary:\n\nVisitors: %1\$s\nPageviews: %2\$s\n\nLog in to your dashboard for more details.\n\nYour Bunseki Analytic Plugin", 'bunseki-analytic' ),
-        number_format( (float) $v ),
-        number_format( (float) $p )
+    $lines   = [];
+    $lines[] = sprintf(
+        /* translators: 1: number of visitors, 2: change in percent compared to the week before */
+        __( 'Visitors: %1$s (%2$s)', 'bunseki-analytic' ),
+        number_format_i18n( $cur['visitors'] ),
+        bunseki_format_change( $cur['visitors'], $prev['visitors'] )
+    );
+    $lines[] = sprintf(
+        /* translators: 1: number of pageviews, 2: change in percent compared to the week before */
+        __( 'Pageviews: %1$s (%2$s)', 'bunseki-analytic' ),
+        number_format_i18n( $cur['views'] ),
+        bunseki_format_change( $cur['views'], $prev['views'] )
     );
 
-    wp_mail( $to, $subject, $message );
+    global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $top = $wpdb->get_results( $wpdb->prepare(
+        'SELECT url, COUNT(*) AS c FROM %i WHERE time >= %s AND time < %s AND status = 200 GROUP BY url ORDER BY c DESC LIMIT 5',
+        $wpdb->prefix . 'bunseki_log',
+        Bunseki_Helper::local_day_start_utc( $start ),
+        Bunseki_Helper::local_day_start_utc( Bunseki_Helper::local_date() )
+    ) );
+    if ( $top ) {
+        $lines[] = '';
+        $lines[] = __( 'Top pages:', 'bunseki-analytic' );
+        foreach ( $top as $i => $t ) {
+            $lines[] = ( $i + 1 ) . '. ' . $t->url . ' – ' . number_format_i18n( (int) $t->c );
+        }
+    }
+
+    $message = __( 'Hello!', 'bunseki-analytic' ) . "\n\n"
+        . __( 'Here is your weekly traffic summary (last 7 days compared to the 7 days before):', 'bunseki-analytic' ) . "\n\n"
+        . implode( "\n", $lines ) . "\n\n"
+        . admin_url( 'admin.php?page=bunseki-analytic' ) . "\n\n"
+        . __( 'Your Bunseki Analytic Plugin', 'bunseki-analytic' );
+
+    wp_mail( array_map( 'trim', explode( ',', $to ) ), $subject, $message );
+}
+
+/**
+ * "+12 %", "-3 %" or "–" (no previous data).
+ */
+function bunseki_format_change( $current, $previous ): string {
+    $current  = (float) $current;
+    $previous = (float) $previous;
+    if ( $previous <= 0 ) return '–';
+    $pct = ( $current - $previous ) / $previous * 100;
+    return ( $pct >= 0 ? '+' : '' ) . number_format_i18n( $pct, 0 ) . ' %';
 }
 
 // ========================================================================
@@ -235,11 +293,12 @@ function bunseki_send_weekly_report() {
 // ========================================================================
 add_shortcode( 'bunseki_opt_out', 'bunseki_render_opt_out' );
 function bunseki_render_opt_out() {
-    $done = esc_js( __( 'Tracking disabled successfully.', 'bunseki-analytic' ) );
+    // The button logic lives in js/opt-out.js (no inline JavaScript).
+    wp_enqueue_script( 'bunseki-opt-out', BUNSEKI_URL . 'js/opt-out.js', [], BUNSEKI_VERSION, true );
+
     return '<div class="bunseki-opt-out-wrap" style="padding:15px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
         <p style="margin-top:0;">' . esc_html__( 'Click the button below to opt-out of all statistical tracking on this website.', 'bunseki-analytic' ) . '</p>
-        <button type="button" style="padding:8px 16px;background:#334155;color:white;border:none;border-radius:4px;cursor:pointer;"
-            onclick="document.cookie=\'bunseki_dnt=1; max-age=31536000; path=/; SameSite=Lax\'; this.disabled=true; this.nextElementSibling.textContent=\'' . $done . '\';">
+        <button type="button" class="bunseki-opt-out-button" data-done="' . esc_attr__( 'Tracking disabled successfully.', 'bunseki-analytic' ) . '" style="padding:8px 16px;background:#334155;color:white;border:none;border-radius:4px;cursor:pointer;">
             ' . esc_html__( 'Disable Tracking', 'bunseki-analytic' ) . '
         </button>
         <span class="bunseki-opt-out-status" role="status" style="margin-left:10px;font-weight:600;"></span>
